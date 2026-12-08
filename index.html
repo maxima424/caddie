@@ -149,6 +149,7 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .plan .club{font-size:26px;font-weight:900;line-height:1.15;letter-spacing:-.5px}
 .plan .d{font-size:26px;font-weight:900;color:var(--grn);white-space:nowrap}
 .plan .sub{margin:0 0 4px 60px;font-size:18px;color:#cfe0f5;line-height:1.4}
+.plan .rk{margin:0 0 6px 60px;font-size:18px;font-weight:800;color:#ffd43b;line-height:1.4}
 .plan .wl{margin:0 0 6px 60px;font-size:18px;font-weight:800;color:var(--warn);line-height:1.4}
 .plan .wadv{grid-column:2/4;font-size:14.5px;font-weight:700;color:var(--warn);margin-top:2px}
 .gline{padding:12px 0 6px}.gline .gl0{display:block;font-size:16px;font-weight:800;color:var(--mut);margin-bottom:6px}.g3{display:flex;gap:8px}.g3 span{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:14px;background:var(--soft);box-shadow:inset 0 0 0 2px #4b6488;font-size:15px;font-weight:800;color:var(--mut)}.g3 b{font-size:28px;font-weight:900;color:#fff;line-height:1.1}.g3 .gc{background:#3ddc84;box-shadow:none;color:#0e1a2b}.g3 .gc b{color:#0e1a2b}
@@ -190,7 +191,7 @@ function wPlan(h,tl){const hz=h.hz.map(z=>({a:tl-z[2],b:tl-z[1],o:z[4],t:z[0]}))
  return {shots,leave:tl-pos}}
 function z2(z){return z.t=="W"?"물":"벙커"}
 function josaRo(w){const c=w.charCodeAt(w.length-1)-44032;const j=c>=0&&c<11172?c%28:0;return w+(j&&j!=8?"으로":"로")}
-function clubFor(d){const B=bag();let b=null;for(const c of B)if(Math.abs(c[1]-d)<=6&&(!b||Math.abs(c[1]-d)<Math.abs(b[1]-d)))b=c;if(b)return b[0];if(d<50)return "";const up=B.filter(c=>c[1]>d&&c[1]-d<=20).pop();return up?up[0]+" 살살":""}
+function clubFor(d,noD){const B=noD?bag().filter(c=>c[0]!="드라이버"):bag();let b=null;for(const c of B)if(Math.abs(c[1]-d)<=6&&(!b||Math.abs(c[1]-d)<Math.abs(b[1]-d)))b=c;if(b)return b[0];if(d<50)return "";const up=B.filter(c=>c[1]>d&&c[1]-d<=20).pop();return up?up[0]+" 살살":""}
 const NAME={MC:"밀브룩 코로넷",JP:"잭스포인트"};
 const DIRS=["북","북동","동","남동","남","남서","서","북서"];
 let C="MC",cur=0,man=null;
@@ -295,12 +296,26 @@ function draw(svg,h,w,tl){const W=svg.clientWidth,H=svg.clientHeight;if(!W)retur
  g+=`<rect x="${X(T0[0])-9}" y="${Y(T0[1])-5}" width="18" height="10" rx="3" fill="${ph?"#fb923c":"var(--ink)"}" stroke="#fff" stroke-width="${ph?1.5:0}"/>`+(ph?`<text x="${W-8}" y="${H-6}" text-anchor="end" font-size="9.5" font-weight="700" fill="#fff" opacity=".85">Sourced from LINZ · CC BY 4.0</text>`:"")+``;
 
  svg.innerHTML=g}
-function planHtml(h,i,tl,w){const p=PLAN[C][i];if(h.par!=3&&T=="wl"){const W=wPlan(h,tl),lab=["티샷","세컨","3번째","4번째","5번째"];return `<div class="plan">`+W.shots.map((s,k)=>`<div class="row"><span class="k">${lab[k]}</span><span class="club">${s[0]}</span><span class="d">${s[1]}m</span></div>`+(s[2]||k==0?`<div class="sub">${k==0?"가운데 겨냥":""}${s[2]?(k==0?" · ":"")+s[2]:""}</div>`:"")).join("")+`<div class="row"><span class="k">${lab[W.shots.length]}</span><span class="club">${clubFor(W.leave)||"그린까지"}</span><span class="d">${clubFor(W.leave)?"":"약 "}${W.leave}m</span></div></div>`}
+function clubStep(d){const a=Math.abs(d);if(a<4)return "";const t=a<8?"반 클럽":a<15?"한 클럽":a<20?"한 클럽 반":"두 클럽";return t+(d>0?" 더":" 덜")}
+function gRisk(h){if(!h.G)return {f:0,b:0,t:""};const G=h.G,nm=z=>(z[4]<=6?"정면 ":z[3]=="L"?"왼쪽 ":"오른쪽 ")+(z[0]=="W"?"물":"벙커"),ok=z=>z[4]<=(z[0]=="W"?40:25)&&!(z[1]<=G[0]+6&&z[2]>=G[1]-6);
+ const fr=h.hz.filter(z=>ok(z)&&z[2]>=G[1]-6&&z[1]<=G[1]+25&&z[1]+z[2]>0),bk=h.hz.filter(z=>ok(z)&&z[1]<=G[0]+6&&z[2]>=G[0]-25&&z[1]+z[2]<0);
+ const r=((h.gf-h.app)%360+360)%360,fl=h.gg>=3&&r>=135&&r<225,bl=h.gg>=3&&(r<45||r>=315),u=a=>[...new Set(a.map(nm))].join("·");
+ const F=fr.length||fl,BH=bk.length,B=BH||bl,p=[];
+ if(fr.length)p.push(`그린 앞 ${u(fr)} — 짧으면 빠짐`);if(fl)p.push("그린이 앞으로 기울어 짧게 떨어지면 굴러 내려옴");
+ if(bk.length)p.push(`그린 뒤 ${u(bk)} — 넘기면 빠짐`);if(bl)p.push("그린이 뒤로 기울어 공이 뒤로 흐름");
+ const d=F&&BH?"앞뒤 다 위험 → 딱 그린 가운데 거리로":F&&bl?"앞은 꼭 넘기되, 뒤로 흐르니 핀보다 길게는 금물":F?"핀이 앞이어도 그린 가운데까지 보고 치기":B?"넘기지 말고 그린 가운데 앞쪽까지만":"";
+ return {f:F&&!BH?(bl?3:5):0,b:B&&!F,t:p.length?`⚠ ${p.join(" · ")}. ${d}`:""}}
+function appr(k,leave,h,w){const tl=h[tee()]||leave,el=Math.round(h.el*Math.min(1,leave/Math.max(1,tl))),wd=plays(leave,w,h.app,0)-leave,rk=gRisk(h),fp=rk.f||0,adj=leave+wd+el+fp,lg=bag().filter(x=>x[0]!="드라이버")[0],short=!clubFor(adj,1)&&lg&&adj>lg[1],c=clubFor(adj,1)||(short?lg[0]:"");
+ const why=[];if(Math.abs(el)>=2)why.push(`${el>0?"오르막":"내리막"} ${el>0?"+":""}${el}`);if(Math.abs(wd)>=2)why.push(`${wd>0?"맞바람":"뒷바람"} ${wd>0?"+":""}${wd}`);if(fp)why.push(`앞 위험 +${fp}`);
+ const {cr}=rel(w,h.app),aim=w.s>=6&&Math.abs(cr)>4?`${cr>0?"오른쪽":"왼쪽"} ${Math.max(2,Math.round(leave*Math.abs(cr)*.004))}m 보고`:"",st=(()=>{if(Math.abs(adj-leave)<4||!c||short)return "";const B=bag().map(x=>x[0]),c0=(clubFor(leave,1)||"").replace(" 살살",""),c1=(c||"").replace(" 살살",""),i0=B.indexOf(c0),i1=B.indexOf(c1);if(i0<0||i1<0)return clubStep(adj-leave);const n=i1-i0;if(n==0)return Math.abs(adj-leave)>=6?"반 클럽"+(adj>leave?" 더":" 덜"):"";return (Math.abs(n)==1?"한 클럽":Math.abs(n)==2?"두 클럽":Math.abs(n)+" 클럽")+(n<0?" 더":" 덜")})();
+ const line=why.length&&Math.abs(adj-leave)<2&&!short?`보정 ${adj}m로 보기 (${why.join(" · ")})${aim?" · "+aim:""}`:(short?`그린 앞까지만 (보정 ${adj}m, ${lg[0].replace("하이브리드","하이")} 최대 ${lg[1]}m)`+(aim?" · "+aim:""):"")||(Math.abs(adj-leave)>=2?`보정 ${adj}m로 보기 (${why.join(" · ")})${st?" → "+st:""}${aim?" · "+aim:""}`:`실제 거리대로${aim?" · "+aim:""}`);
+ return `<div class="row"><span class="k">${k}</span><span class="club">${c||"그린까지"}</span><span class="d">${c?"":"약 "}${leave}m</span></div><div class="wl">${line}</div>${rk.t?`<div class="rk">${rk.t}</div>`:""}`}
+function planHtml(h,i,tl,w){const p=PLAN[C][i];if(h.par!=3&&T=="wl"){const W=wPlan(h,tl),lab=["티샷","세컨","3번째","4번째","5번째"];return `<div class="plan">`+W.shots.map((s,k)=>`<div class="row"><span class="k">${lab[k]}</span><span class="club">${s[0]}</span><span class="d">${s[1]}m</span></div>`+(s[2]||k==0?`<div class="sub">${k==0?"가운데 겨냥":""}${s[2]?(k==0?" · ":"")+s[2]:""}</div>`:"")).join("")+appr(lab[W.shots.length],W.leave,h,w)+`</div>`}
  if(h.par!=3&&p[4]==="go"){const r=tl-p[1],pr=plays(r,w,h.app,h.el);return `<div class="plan"><div class="row"><span class="k">티샷</span><span class="club">${clubPick(p[1],p[0])}</span><span class="d">${p[1]}m</span></div><div class="sub">오른쪽 ${p[2]}m 겨냥 · ${p[3]}</div><div class="row"><span class="k">세컨</span><span class="club">${clubPick(pr,"3번 하이브리드")}</span><span class="d">${pr}m</span></div><div class="sub">2온 도전 — 실제 ${r}m${h.el<=-5?" · 내리막이라 공이 더 가서 짧게 봄":h.el>=5?" · 오르막이라 공이 덜 가서 길게 봄":""}${pr!=r?` (바람·높낮이 넣어 ${pr}m)`:""}. 그린 가운데 앞쪽 겨냥</div><div class="row"><span class="k">미스면</span><span class="club">${clubPick(r-90,"7번 아이언")}</span><span class="d">끊기</span></div><div class="sub">그다음 ${clubPick(90,"56도")} 90m 남기기</div></div>`}
- if(h.par==3)return `<div class="plan"><div class="row"><span class="k">티샷</span><span class="club">${clubFor(plays(tl,w,h.app,h.el))||"그린 가운데"}</span><span class="d">${plays(tl,w,h.app,h.el)}m</span></div><div class="sub">그린 가운데 겨냥 · 실제 ${tl}m, 바람·높낮이 넣으면 ${plays(tl,w,h.app,h.el)}m</div></div>`;
+ if(h.par==3)return `<div class="plan">${appr("티샷",tl,h,w)}</div>`;
  const lay=p[4]?Math.max(0,p[4]-(h.bk-tl)>0?p[4]-Math.max(0,h.bk-tl):p[4]):0,leave=Math.max(0,tl-p[1]-(lay?0:0)),aim=p[2]==0?"가운데":p[2]>0?`오른쪽 ${p[2]}m`:`왼쪽 ${-p[2]}m`;
  const lp=typeof p[4]=="number"?Math.max(p[1]+60,tl-(h.wh-p[4])):0;
- return `<div class="plan"><div class="row"><span class="k">티샷</span><span class="club">${clubPick(p[1],p[0])}</span><span class="d">${p[1]}m</span></div><div class="sub">${aim} 겨냥 · ${p[3]}</div>`+(lp?`<div class="row"><span class="k">세컨</span><span class="club">${clubFor(lp-p[1])||"끊어가기"}</span><span class="d">${lp-p[1]}m</span></div><div class="sub">그린까지 ${tl-lp}m 남기기</div>`:"")+`<div class="row"><span class="k">${lp?"3번째":"세컨"}</span><span class="club">${clubFor(lp?tl-lp:leave)||"그린까지"}</span><span class="d">${clubFor(lp?tl-lp:leave)?"":"약 "}${lp?tl-lp:leave}m</span></div></div>`}
+ return `<div class="plan"><div class="row"><span class="k">티샷</span><span class="club">${clubPick(p[1],p[0])}</span><span class="d">${p[1]}m</span></div><div class="sub">${aim} 겨냥 · ${p[3]}</div>`+(lp?`<div class="row"><span class="k">세컨</span><span class="club">${clubFor(lp-p[1])||"끊어가기"}</span><span class="d">${lp-p[1]}m</span></div><div class="sub">그린까지 ${tl-lp}m 남기기</div>`:"")+appr(lp?"3번째":"세컨",lp?tl-lp:leave,h,w)+`</div>`}
 function wArrow(w,head){const ang=((w.d+180-head)%360+360)%360;return `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#ffffff1a"/>${w.s>=3?arrow(20,20,ang,22,"#ffb84d"):""}</svg>`}
 function card(h,i){const tl=h[tee()],w=windFor(h.n),tips=TIPS[C][i],e=elTxt(h.el),front=h.G?tl-h.G[1]:null,back=h.G?tl-h.G[0]:null,si=T=="wl"?h.wsi:h.si;
  const hz=h.hz.map(z=>({t:z[0],a:tl-z[2],b:tl-z[1],sd:z[3]=="L"?"왼쪽":"오른쪽",o:z[4]})).filter(z=>z.b>=10&&z.a<=tl+25&&(z.t=="W"||z.o<=35));
@@ -309,7 +324,7 @@ function card(h,i){const tl=h[tee()],w=windFor(h.n),tips=TIPS[C][i],e=elTxt(h.el
  let plan=planHtml(h,i,tl,w).replace(/하이브리드/g,"하이");
  const tS=h.par>3?shotShort(w,h.tee,bag()[0][1]):"",gS=shotShort(w,h.app,appDist);
  if(tS)plan=plan.replace(/(<div class="sub">[^<]*<\/div>)/,`$1<div class="wl">바람: ${tS}</div>`);
- if(gS)plan=plan.replace(/<\/div>$/,`<div class="wl">${h.par>3?"그린 샷 바람":"바람"}: ${gS}</div></div>`);
+ 
  const wt=w.man?"직접 입력":w.now?"지금":fmtT(teeTime(C,h.n))+" 예보";
  return `<article class="hole" id="h${h.n}"><div class="in">
  <div class="map"><svg data-i="${i}" role="img" aria-label="${h.n}번 홀 그림"></svg>
@@ -347,7 +362,7 @@ function drawSt(){const w0=man&&man.c===C?{...man}:fcAt(C,teeTime(C,1)),wl=fcAt(
  ${CANPH?`<div class="sg"><h5>지도</h5><div class="seg full"><button data-ph="1" class="${PHOTO?"on":""}">항공사진</button><button data-ph="0" class="${PHOTO?"":"on"}">그림 (햇빛 강할 때)</button></div></div>`:""}
  <div class="sg"><h5>날씨 · ${+FC[C].date.slice(5,7)}월 ${+FC[C].date.slice(8)}일</h5><p style="color:var(--ink);font-size:16px;margin:0 0 4px">${man&&man.c===C?`직접 입력: ${dirName(man.d)}풍 ${man.s}km/h`:`${wxTxt(w0.c)} ${Math.round(w0.t)}~${Math.round(wl.t)}° · 비 ${w0.p}% · ${dirName(w0.d)}풍 ${Math.round(w0.s)}→${Math.round(wl.s)}km/h${Math.max(w0.g,wl.g)>40?` · 돌풍 ${Math.round(Math.max(w0.g,wl.g))}`:""}`}</p><p class="note" style="margin:0 0 10px">${LIVE[C]?`실시간 자동 반영 (${LIVE[C].at} 기준)`:FC.updated+" 기준 · 인터넷 되면 자동 갱신"}</p>
  <button class="lnk" id="wxbtn">바람 직접 입력 <span>깃발 보고 맞추기 ›</span></button></div>
- <div class="sg"><h5>클럽</h5><button class="lnk" id="bagbtn">내 클럽 거리 <span>${MYB?"내가 넣은 거리":"기본 거리"} ›</span></button></div><p class="note" style="text-align:center">버전 12월 9일 11차</p>`}
+ <div class="sg"><h5>클럽</h5><button class="lnk" id="bagbtn">내 클럽 거리 <span>${MYB?"내가 넣은 거리":"기본 거리"} ›</span></button></div><p class="note" style="text-align:center">버전 12월 9일 12차</p>`}
 let pend={d:270,s:10};
 function drawEd(){const order=[7,0,1,6,-1,2,5,4,3];$("comp").innerHTML=order.map(k=>k<0?`<div class="mid">바람이<br>오는 쪽</div>`:`<button class="${pend.d==k*45?"on":""}" data-d="${k*45}">${DIRS[k]}</button>`).join("");
  $("spd").innerHTML=[0,5,10,15,20,30,40].map(v=>`<button class="${pend.s==v?"on":""}" data-s="${v}">${v}${v?"":" 무풍"}</button>`).join("")+`<div class="note" style="width:100%;text-align:center">km/h · 깃발이 살짝 흔들림 ≈10 · 쭉 펴짐 ≈20 · 펄럭이며 소리 ≈30+</div>`}
