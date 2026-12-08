@@ -51,9 +51,17 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 <section class="wx" id="wx"></section>
 
 <style>
-.ed{display:none;background:var(--card);border-bottom:1px solid var(--line);padding:12px max(3vw,12px)}
+.ed{display:none;position:fixed;inset:0;z-index:30;overflow-y:auto;background:var(--card);padding:0 max(4vw,14px) calc(40px + env(safe-area-inset-bottom))}
 .ed.open{display:block}
-.ed h3{margin:0 0 6px;font-size:17px}
+.edtop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;margin:0 calc(-1*max(4vw,14px)) 14px;padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 10px;background:var(--gd);color:#fff}
+.edtop .back{min-height:48px;padding:0 16px;border:0;border-radius:12px;background:#ffffff22;color:#fff;font-weight:800;font-size:17px}
+.edtop b{font-size:19px}
+.seg{display:inline-flex;border:2px solid var(--g);border-radius:12px;overflow:hidden}
+.seg button{min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--g);font-weight:700;font-size:15px}
+.seg button+button{border-left:2px solid var(--g)}
+.seg button.on{background:var(--g);color:#fff}
+.teel{font-weight:700;font-size:15px}
+.ed h3{display:none}
 .ed p{margin:0 0 10px;color:var(--mut);font-size:15px}
 .comp{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-bottom:12px}
 .comp button{height:56px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:700;font-size:16px}
@@ -67,24 +75,26 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .b1{background:var(--g);color:#fff}.b2{background:var(--line)}
 </style>
 <section class="ed" id="ed" aria-label="오늘 바람 직접 입력">
+ <div class="edtop"><button class="back" data-close="1">← 홀로 돌아가기</button><b>바람 직접 입력</b></div>
  <h3>지금 바람 직접 입력</h3>
  <p>바람이 <b>불어오는 쪽</b>을 누르세요 (나무·깃발 보고). 입력하면 모든 홀에 바로 반영돼요.</p>
  <div class="comp" id="comp"></div>
  <div class="spd" id="spd"></div>
- <div class="edrow"><button class="b1" id="edok">적용</button><button class="b2" id="edfc">예보로 되돌리기</button></div>
+ <div class="edrow"><button class="b1" id="edok">적용</button><button class="b2" id="edfc">예보로 되돌리기</button><button class="b2" data-close="1">돌아가기</button></div>
 </section>
 
 <section class="ed" id="bg" aria-label="내 클럽 거리">
+ <div class="edtop"><button class="back" data-close="1">← 홀로 돌아가기</button><b>내 클럽 거리</b></div>
  <h3>내 클럽 거리</h3>
  <p>아래 3개만 넣고 <b>자동 채우기</b>를 누르면 나머지는 10m씩 채워져요. 그다음 다른 클럽은 하나씩 고치면 돼요.</p>
  <div class="bg3" id="bg3"></div>
  <div class="edrow" style="margin:8px 0 12px"><button class="b1" id="bgauto">자동 채우기</button></div>
  <p>가지고 있는 클럽만 체크하세요 (예: 54도 쓰면 54도 체크, 56도 해제).</p>
  <div class="bgl" id="bgl"></div>
- <div class="edrow" style="margin-top:12px"><button class="b1" id="bgok">저장</button><button class="b2" id="bgdef">처음 값으로</button><button class="b2" id="bgx">닫기</button></div>
+ <div class="edrow" style="margin-top:12px"><button class="b1" id="bgok">저장</button><button class="b2" id="bgdef">처음 값으로</button><button class="b2" data-close="1">저장 안 하고 돌아가기</button></div>
 </section>
 <style>
-#bg{scroll-margin-top:120px;padding-bottom:96px}
+
 .bg3{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px 10px;align-items:center;max-width:420px}
 .bg3 label,.bgl label{font-weight:700;font-size:16px}
 .ed input[type=number]{width:100%;height:48px;font-size:18px;font-weight:700;text-align:right;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -265,7 +275,8 @@ function render(soft){
  $("nums").innerHTML=D[C].map((h,i)=>`<button class="${i==cur?"on":""}" data-i="${i}" aria-label="${h.n}번 홀">${h.n}</button>`).join("");
  const w0=man&&man.c===C?{...man}:fcAt(C,teeTime(C,1)),wl=fcAt(C,teeTime(C,18));
  $("wx").innerHTML=`<div class="wxrow"><b>${+FC[C].date.slice(5,7)}/${+FC[C].date.slice(8)}</b>${man&&man.c===C?`<span>직접 입력 바람: ${dirName(man.d)}풍 ${man.s}km/h</span>`:`<span>${wxTxt(w0.c)} ${Math.round(w0.t)}~${Math.round(wl.t)}° · 비 ${w0.p}% · ${dirName(w0.d)}풍 ${Math.round(w0.s)}→${Math.round(wl.s)}km/h</span>${Math.max(w0.g,wl.g)>40?`<span class="warn">돌풍 ${Math.round(Math.max(w0.g,wl.g))}</span>`:""}`}</div>
- <div class="wxrow" style="margin-top:6px"><button class="wxbtn" id="wxbtn">바람 직접 입력</button><button class="wxbtn" id="bagbtn">내 클럽 거리</button><button class="wxbtn" id="teebtn">${T=="wh"?"화이트 티":T=="bl"?"블루 티":"여자 티"} ▾</button><span class="note" style="margin:0">${man&&man.c===C?"":(LIVE[C]?`실시간 자동 반영 (${LIVE[C].at} 기준)`:FC.updated+" 기준 · 인터넷 되면 자동 갱신")}</span></div>`;
+ <div class="wxrow" style="margin-top:8px"><span class="teel">티</span><div class="seg" role="group" aria-label="티 선택">${[["wh","화이트"],["bl","블루"],["wl","여자"]].map(([k,n])=>`<button data-tee="${k}" class="${T==k?"on":""}" aria-pressed="${T==k}">${n}</button>`).join("")}</div></div>
+ <div class="wxrow" style="margin-top:6px"><button class="wxbtn" id="wxbtn">바람 직접 입력</button><button class="wxbtn" id="bagbtn">내 클럽 거리</button><span class="note" style="margin:0">${man&&man.c===C?"":(LIVE[C]?`실시간 자동 반영 (${LIVE[C].at} 기준)`:FC.updated+" 기준 · 인터넷 되면 자동 갱신")}</span></div>`;
  $("deck").innerHTML=D[C].map(card).join("");
  document.querySelectorAll("#deck svg").forEach(s=>{const i=+s.dataset.i,h=D[C][i];draw(s,h,windFor(h.n),h[tee()]);ro.observe(s)});
  $("about").innerHTML=`<p>홀 모양·벙커·물 위치는 지도 데이터, 오르막/내리막은 지형 고도로 계산한 추정치예요(±5m). 거리는 미터, ${T=="wh"?"화이트 티":T=="bl"?"블루 티":"여자 티(밀브룩 레드·잭스포인트 옐로)"} 기준. 바람 조정: 맞바람 10km/h당 약 한 클럽 더, 뒷바람은 그 절반.</p>`;
@@ -282,25 +293,31 @@ let pend={d:270,s:10};
 function drawEd(){const order=[7,0,1,6,-1,2,5,4,3];$("comp").innerHTML=order.map(k=>k<0?`<div class="mid">바람이<br>오는 쪽</div>`:`<button class="${pend.d==k*45?"on":""}" data-d="${k*45}">${DIRS[k]}</button>`).join("");
  $("spd").innerHTML=[0,5,10,15,20,30,40].map(v=>`<button class="${pend.s==v?"on":""}" data-s="${v}">${v}${v?"":" 무풍"}</button>`).join("")+`<div class="note" style="width:100%;text-align:center">km/h · 깃발이 살짝 흔들림 ≈10 · 쭉 펴짐 ≈20 · 펄럭이며 소리 ≈30+</div>`}
 document.addEventListener("click",e=>{
- if(e.target.id=="wxbtn"){const o=$("ed").classList.toggle("open");$("bg").classList.remove("open");if(o){const w=windFor(cur+1);pend={d:Math.round(w.d/45)%8*45,s:Math.round(w.s/5)*5};drawEd()}}
+ if(e.target.id=="wxbtn"){openP("ed");{const w=windFor(cur+1);pend={d:Math.round(w.d/45)%8*45,s:Math.round(w.s/5)*5};drawEd()}}
  if(e.target.closest(".mapsw")){PHOTO=!PHOTO;try{localStorage.setItem("caddie-photo",PHOTO?"1":"0")}catch(_){}render(true)}
- if(e.target.id=="bagbtn"){const o=$("bg").classList.toggle("open");$("ed").classList.remove("open");if(o){pb=JSON.parse(JSON.stringify(curB()));drawBg();$("bg").scrollIntoView({block:"start"})}}
- if(e.target.id=="teebtn"){T=T=="wh"?"bl":T=="bl"?"wl":"wh";try{localStorage.setItem("caddie-tee",T)}catch(_){}render()}
+ if(e.target.id=="bagbtn"){openP("bg");pb=JSON.parse(JSON.stringify(curB()));drawBg()}
+ const tb=e.target.closest("[data-tee]");if(tb){T=tb.dataset.tee;try{localStorage.setItem("caddie-tee",T)}catch(_){}render(true)}
+ if(e.target.closest("[data-close]"))closeP();
  const d=e.target.closest("#comp button");if(d){pend.d=+d.dataset.d;drawEd()}
  const s=e.target.closest("#spd button");if(s){pend.s=+s.dataset.s;drawEd()}});
-$("edok").onclick=()=>{man={c:C,d:pend.d,s:pend.s};try{localStorage.setItem("caddie-man",JSON.stringify(man))}catch(_){}$("ed").classList.remove("open");render()};
-$("edfc").onclick=()=>{man=null;try{localStorage.removeItem("caddie-man")}catch(_){}$("ed").classList.remove("open");render()};
+$("edok").onclick=()=>{man={c:C,d:pend.d,s:pend.s};try{localStorage.setItem("caddie-man",JSON.stringify(man))}catch(_){}closeP();render(true)};
+$("edfc").onclick=()=>{man=null;try{localStorage.removeItem("caddie-man")}catch(_){}closeP();render(true)};
 document.addEventListener("keydown",e=>{if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)});
 
+const PH={ed:"wind",bg:"clubs"};let scrollY0=0;
+function openP(id){scrollY0=window.scrollY;for(const k in PH)$(k).classList.toggle("open",k==id);$(id).scrollTop=0;try{if(location.hash.slice(1)!=PH[id])location.hash=PH[id]}catch(_){}}
+function shut(){for(const k in PH)$(k).classList.remove("open");window.scrollTo(0,scrollY0)}
+function closeP(){if(Object.values(PH).includes(location.hash.slice(1))){history.back();setTimeout(()=>{if(document.querySelector(".ed.open"))shut()},400)}else shut()}
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(!Object.values(PH).includes(h))shut()});
+if(Object.values(PH).includes(location.hash.slice(1)))try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}
 let pb=null;
 function drawBg(){$("bg3").innerHTML=[["D","드라이버"],["H","제일 긴 우드·하이브리드"],["I","7번 아이언"]].map(([k,n])=>`<label for="bq${k}">${n}</label><input type="number" inputmode="numeric" id="bq${k}" value="${pb[k]}">`).join("");
  $("bgl").innerHTML=CL.map(([k,n])=>`<div class="bgr${pb.c[k].on?"":" off"}"><input type="checkbox" id="bc${k}" data-k="${k}" ${pb.c[k].on?"checked":""} aria-label="${n} 가지고 있음"><label for="bd${k}">${n}</label><input type="number" inputmode="numeric" id="bd${k}" data-k="${k}" value="${pb.c[k].d}"><span>m</span></div>`).join("")}
 function readBg(){for(const k of ["D","H","I"]){const v=+$("bq"+k).value;if(v>0)pb[k]=v}for(const [k] of CL){pb.c[k].on=$("bc"+k).checked;const v=+$("bd"+k).value;if(v>0)pb.c[k].d=v}}
 document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("#bgl")&&e.target.type=="checkbox")e.target.closest(".bgr").classList.toggle("off",!e.target.checked)});
 $("bgauto").onclick=()=>{readBg();const d=autoD(pb.D,pb.H,pb.I);for(const [k] of CL)pb.c[k].d=d[k];drawBg()};
-$("bgok").onclick=()=>{readBg();if(!bag.call&&0)return;MYB=pb;try{localStorage.setItem("caddie-bag",JSON.stringify(MYB))}catch(_){}$("bg").classList.remove("open");render(true)};
+$("bgok").onclick=()=>{readBg();if(!bag.call&&0)return;MYB=pb;try{localStorage.setItem("caddie-bag",JSON.stringify(MYB))}catch(_){}closeP();render(true)};
 $("bgdef").onclick=()=>{MYB=null;try{localStorage.removeItem("caddie-bag")}catch(_){}pb=JSON.parse(JSON.stringify(curB()));drawBg();render(true)};
-$("bgx").onclick=()=>$("bg").classList.remove("open");
 render();live();
 setTimeout(()=>{if(!CANPH||!navigator.onLine)return;try{if(localStorage.getItem("caddie-pre1"))return}catch(e){}const urls=new Set();for(const c of ["MC","JP"])D[c].forEach(h=>{const sp=SP[c][h.n-1],line=sp.line;let L=0;for(let i=1;i<line.length;i++)L+=Math.hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1]);const W=374,H=440,T0=along(line,Math.max(0,L-h.wh)),y0=T0[1]-12,gy=line[line.length-1][1],s=Math.min((H-24)/(gy+28-y0),W/150),cx=W/2-((Math.min(...line.map(p=>p[0]))+Math.max(...line.map(p=>p[0])))/2)*s;for(const m of tiles(c,h.n,cx,s,y0,W,H).matchAll(/href="([^"]+)"/g))urls.add(m[1])});const list=[...urls];let i=0;const next=()=>{if(i>=list.length){try{localStorage.setItem("caddie-pre1","1")}catch(e){}return}fetch(list[i++],{mode:"no-cors"}).catch(()=>{}).finally(next)};for(let k=0;k<4;k++)next()},4000);
 setInterval(live,600000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)live()});
