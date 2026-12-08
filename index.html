@@ -149,6 +149,11 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .plan .club{font-size:26px;font-weight:900;line-height:1.15;letter-spacing:-.5px}
 .plan .d{font-size:26px;font-weight:900;color:var(--grn);white-space:nowrap}
 .plan .sub{margin:0 0 4px 60px;font-size:18px;color:#cfe0f5;line-height:1.4}
+.live:empty{display:none}.live{min-width:0;overflow:hidden;overflow-wrap:anywhere;margin:0 0 12px;padding:12px 12px 10px;border-radius:16px;background:#13294a;box-shadow:inset 0 0 0 2px #3d7bd9}
+.live .lh{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:900;color:#8ec5ff;margin-bottom:6px}.live .lh small{margin-left:auto;font-size:14px;color:#9fb3cc;font-weight:700}
+.live .ld{display:flex;gap:6px;margin:0 0 8px}.live .ld span{flex:1;text-align:center;font-size:14px;font-weight:800;color:#9fb3cc}.live .ld b{display:block;font-size:30px;color:#fff;line-height:1.1}.live .ld .c b{color:#3ddc84}
+.live .lie{display:flex;gap:6px;margin:4px 0 10px}.live .lie button{flex:1;min-height:50px;border:0;border-radius:12px;background:#1b2a40;color:#fff;font-size:17px;font-weight:900;box-shadow:inset 0 0 0 2px #4b6488}.live .lie button.on{background:#3d7bd9;box-shadow:inset 0 0 0 3px #fff}
+.live .plan .row:first-child{padding-top:0}.live .lhz{margin:6px 0 0;font-size:17px;font-weight:700;color:#cfe0f5;line-height:1.45}.live .go{display:block;width:100%;min-height:56px;border:0;border-radius:14px;background:#3d7bd9;color:#fff;font-size:19px;font-weight:900}
 .plan .rk{margin:0 0 6px 60px;font-size:18px;font-weight:800;color:#ffd43b;line-height:1.4}
 .plan .wl{margin:0 0 6px 60px;font-size:18px;font-weight:800;color:var(--warn);line-height:1.4}
 .plan .wadv{grid-column:2/4;font-size:14.5px;font-weight:700;color:var(--warn);margin-top:2px}
@@ -269,7 +274,7 @@ function drawGreen(svg,h,w,tl,W,H){const sp=SP[C][h.n-1],line=sp.line,gl=line[li
  if(h.gg>=3){const o=ORG[C][h.n-1],rd=Math.PI/180,kx=Math.cos(o[0]*rd),hb=Math.atan2((o[3]-o[1])*kx,o[2]-o[0])/rd;const ang=((h.gf-hb-la/rd)%360+360)%360;const gc=gp?R(cen(gp)):gl;const cxp=X(gc[0]),cyp=Y(gc[1])+16;
   const al=Math.min(70,Math.max(44,(mxx-mnx)*s*.3)),od=al/2+46;const ar=ang*Math.PI/180,ddx=Math.sin(ar),ddy=-Math.cos(ar),Rg=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))*s*.42;if(gp)g+=`<defs><linearGradient id="gh${C}${h.n}" gradientUnits="userSpaceOnUse" x1="${cxp-ddx*Rg}" y1="${cyp-ddy*Rg}" x2="${cxp+ddx*Rg}" y2="${cyp+ddy*Rg}"><stop offset="0" stop-color="#e03131"/><stop offset=".5" stop-color="#ffd43b" stop-opacity=".15"/><stop offset="1" stop-color="#1c7ed6"/></linearGradient></defs><polygon points="${P(gp)}" fill="url(#gh${C}${h.n})" fill-opacity=".9"/>`;g+=`<circle cx="${cxp}" cy="${cyp}" r="${al/2+4}" fill="rgba(6,26,16,.28)"/>`+arrow(cxp,cyp,ang,al,"#ffffff");}
  g+=`<rect x="10" y="${H-BOT-40}" width="150" height="30" rx="15" fill="rgba(6,26,16,.78)"/><text x="85" y="${H-BOT-19}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">▲ 공 오는 방향</text>`+(h.gg>=3?`<rect x="10" y="${H-BOT-76}" width="150" height="30" rx="15" fill="#0e1a2b"/><text x="85" y="${H-BOT-55}" text-anchor="middle" font-size="15" font-weight="900"><tspan fill="#ff6b6b">빨강 높음</tspan><tspan fill="#fff"> · </tspan><tspan fill="#74c0fc">파랑 낮음</tspan></text>`:"")+(ph?`<text x="${W-8}" y="${H-6}" text-anchor="end" font-size="9.5" font-weight="700" fill="#fff" opacity=".85">Sourced from LINZ · CC BY 4.0</text>`:"");
- svg.innerHTML=g}
+ svg._m=null;svg.innerHTML=g;ovDraw(svg,h)}
 function draw(svg,h,w,tl){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;if(GV==h.n)return drawGreen(svg,h,w,tl,W,H);const sp=SP[C][h.n-1];const line=sp.line;
  let L=0;for(let i=1;i<line.length;i++)L+=Math.hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1]);
  const off=Math.max(0,L-tl),T0=along(line,off),gy=line[line.length-1][1];
@@ -295,7 +300,7 @@ function draw(svg,h,w,tl){const W=svg.clientWidth,H=svg.clientHeight;if(!W)retur
  const gl=line[line.length-1];g+=`<line x1="${X(gl[0])}" y1="${Y(gl[1])}" x2="${X(gl[0])}" y2="${Y(gl[1])-24}" stroke="var(--ink)" stroke-width="2" style="stroke:${ph?"#fff":"var(--ink)"}"/><path d="M${X(gl[0])} ${Y(gl[1])-24} l14 5 l-14 5z" fill="var(--warn)"/>`;
  g+=`<rect x="${X(T0[0])-9}" y="${Y(T0[1])-5}" width="18" height="10" rx="3" fill="${ph?"#fb923c":"var(--ink)"}" stroke="#fff" stroke-width="${ph?1.5:0}"/>`+(ph?`<text x="${W-8}" y="${H-6}" text-anchor="end" font-size="9.5" font-weight="700" fill="#fff" opacity=".85">Sourced from LINZ · CC BY 4.0</text>`:"")+``;
 
- svg.innerHTML=g}
+ svg._m={cx,s,y0,H,T0,gl:line[line.length-1]};svg.innerHTML=g;ovDraw(svg,h)}
 function clubStep(d){const a=Math.abs(d);if(a<4)return "";const t=a<8?"반 클럽":a<15?"한 클럽":a<20?"한 클럽 반":"두 클럽";return t+(d>0?" 더":" 덜")}
 function gRisk(h){if(!h.G)return {f:0,b:0,t:""};const G=h.G,nm=z=>(z[4]<=6?"정면 ":z[3]=="L"?"왼쪽 ":"오른쪽 ")+(z[0]=="W"?"물":"벙커"),ok=z=>z[4]<=(z[0]=="W"?40:25)&&!(z[1]<=G[0]+6&&z[2]>=G[1]-6);
  const fr=h.hz.filter(z=>ok(z)&&z[2]>=G[1]-6&&z[1]<=G[1]+25&&z[1]+z[2]>0),bk=h.hz.filter(z=>ok(z)&&z[1]<=G[0]+6&&z[2]>=G[0]-25&&z[1]+z[2]<0);
@@ -305,8 +310,8 @@ function gRisk(h){if(!h.G)return {f:0,b:0,t:""};const G=h.G,nm=z=>(z[4]<=6?"정�
  if(bk.length)p.push(`그린 뒤 ${u(bk)} — 넘기면 빠짐`);if(bl)p.push("그린이 뒤로 기울어 공이 뒤로 흐름");
  const d=F&&BH?"앞뒤 다 위험 → 딱 그린 가운데 거리로":F&&bl?"앞은 꼭 넘기되, 뒤로 흐르니 핀보다 길게는 금물":F?"핀이 앞이어도 그린 가운데까지 보고 치기":B?"넘기지 말고 그린 가운데 앞쪽까지만":"";
  return {f:F&&!BH?(bl?3:5):0,b:B&&!F,t:p.length?`⚠ ${p.join(" · ")}. ${d}`:""}}
-function appr(k,leave,h,w){const tl=h[tee()]||leave,el=Math.round(h.el*Math.min(1,leave/Math.max(1,tl))),wd=plays(leave,w,h.app,0)-leave,rk=gRisk(h),fp=rk.f||0,adj=leave+wd+el+fp,lg=bag().filter(x=>x[0]!="드라이버")[0],short=!clubFor(adj,1)&&lg&&adj>lg[1],c=clubFor(adj,1)||(short?lg[0]:"");
- const why=[];if(Math.abs(el)>=2)why.push(`${el>0?"오르막":"내리막"} ${el>0?"+":""}${el}`);if(Math.abs(wd)>=2)why.push(`${wd>0?"맞바람":"뒷바람"} ${wd>0?"+":""}${wd}`);if(fp)why.push(`앞 위험 +${fp}`);
+function appr(k,leave,h,w,ex){const tl=h[tee()]||leave,el=Math.round(h.el*Math.min(1,leave/Math.max(1,tl))),wd=plays(leave,w,h.app,0)-leave,rk=gRisk(h),fp=rk.f||0,adj=leave+wd+el+fp+(ex?ex[0]:0),lg=bag().filter(x=>x[0]!="드라이버")[0],short=!clubFor(adj,1)&&lg&&adj>lg[1],c=clubFor(adj,1)||(short?lg[0]:"");
+ const why=[];if(Math.abs(el)>=2)why.push(`${el>0?"오르막":"내리막"} ${el>0?"+":""}${el}`);if(Math.abs(wd)>=2)why.push(`${wd>0?"맞바람":"뒷바람"} ${wd>0?"+":""}${wd}`);if(fp)why.push(`앞 위험 +${fp}`);if(ex&&ex[0])why.push(`${ex[1]} +${ex[0]}`);
  const {cr}=rel(w,h.app),aim=w.s>=6&&Math.abs(cr)>4?`${cr>0?"오른쪽":"왼쪽"} ${Math.max(2,Math.round(leave*Math.abs(cr)*.004))}m 보고`:"",st=(()=>{if(Math.abs(adj-leave)<4||!c||short)return "";const B=bag().map(x=>x[0]),c0=(clubFor(leave,1)||"").replace(" 살살",""),c1=(c||"").replace(" 살살",""),i0=B.indexOf(c0),i1=B.indexOf(c1);if(i0<0||i1<0)return clubStep(adj-leave);const n=i1-i0;if(n==0)return Math.abs(adj-leave)>=6?"반 클럽"+(adj>leave?" 더":" 덜"):"";return (Math.abs(n)==1?"한 클럽":Math.abs(n)==2?"두 클럽":Math.abs(n)+" 클럽")+(n<0?" 더":" 덜")})();
  const line=why.length&&Math.abs(adj-leave)<2&&!short?`보정 ${adj}m로 보기 (${why.join(" · ")})${aim?" · "+aim:""}`:(short?`그린 앞까지만 (보정 ${adj}m, ${lg[0].replace("하이브리드","하이")} 최대 ${lg[1]}m)`+(aim?" · "+aim:""):"")||(Math.abs(adj-leave)>=2?`보정 ${adj}m로 보기 (${why.join(" · ")})${st?" → "+st:""}${aim?" · "+aim:""}`:`실제 거리대로${aim?" · "+aim:""}`);
  return `<div class="row"><span class="k">${k}</span><span class="club">${c||"그린까지"}</span><span class="d">${c?"":"약 "}${leave}m</span></div><div class="wl">${line}</div>${rk.t?`<div class="rk">${rk.t}</div>`:""}`}
@@ -330,7 +335,7 @@ function card(h,i){const tl=h[tee()],w=windFor(h.n),tips=TIPS[C][i],e=elTxt(h.el
  <div class="map"><svg data-i="${i}" role="img" aria-label="${h.n}번 홀 그림"></svg>
   <div class="wchip${w.g>40?" gust":""}">${wArrow(w,h.tee)}<div><b>${dirName(w.d)}풍 ${Math.round(w.s)}km/h</b>${w.g>40?`<small>돌풍 ${Math.round(w.g)}</small>`:""}</div></div>
   <div class="zb"><button data-z="1" aria-label="확대">＋</button><button data-z="-1" aria-label="축소">－</button></div><button class="gvb" data-gv="${h.n}">${GV==h.n?"홀 전체 보기":"그린 보기"}</button><div class="mtags">${si<=4?`<span class="mtag hard">어려운 홀</span>`:""}${e?`<span class="mtag">${e.replace("약 ","")}</span>`:""}</div></div>
- <div class="sheet">${plan}
+ <div class="sheet"><div class="live" id="lv${h.n}"></div>${plan}
  ${front?`<div class="gline"><span class="gl0">그린까지</span><div class="g3"><span>앞<b>${front}</b></span><span class="gc">가운데<b>${tl}</b></span><span>뒤<b>${back}</b></span></div></div>`:""}
  <div class="dt">
  <h4>${T=="wl"?"홀 특징 (남자 티 기준 설명)":h.par==3?"공략":"티샷"}</h4><p>${tips[0]}</p>
@@ -362,7 +367,7 @@ function drawSt(){const w0=man&&man.c===C?{...man}:fcAt(C,teeTime(C,1)),wl=fcAt(
  ${CANPH?`<div class="sg"><h5>지도</h5><div class="seg full"><button data-ph="1" class="${PHOTO?"on":""}">항공사진</button><button data-ph="0" class="${PHOTO?"":"on"}">그림 (햇빛 강할 때)</button></div></div>`:""}
  <div class="sg"><h5>날씨 · ${+FC[C].date.slice(5,7)}월 ${+FC[C].date.slice(8)}일</h5><p style="color:var(--ink);font-size:16px;margin:0 0 4px">${man&&man.c===C?`직접 입력: ${dirName(man.d)}풍 ${man.s}km/h`:`${wxTxt(w0.c)} ${Math.round(w0.t)}~${Math.round(wl.t)}° · 비 ${w0.p}% · ${dirName(w0.d)}풍 ${Math.round(w0.s)}→${Math.round(wl.s)}km/h${Math.max(w0.g,wl.g)>40?` · 돌풍 ${Math.round(Math.max(w0.g,wl.g))}`:""}`}</p><p class="note" style="margin:0 0 10px">${LIVE[C]?`실시간 자동 반영 (${LIVE[C].at} 기준)`:FC.updated+" 기준 · 인터넷 되면 자동 갱신"}</p>
  <button class="lnk" id="wxbtn">바람 직접 입력 <span>깃발 보고 맞추기 ›</span></button></div>
- <div class="sg"><h5>클럽</h5><button class="lnk" id="bagbtn">내 클럽 거리 <span>${MYB?"내가 넣은 거리":"기본 거리"} ›</span></button></div><p class="note" style="text-align:center">버전 12월 9일 12차</p>`}
+ <div class="sg"><h5>클럽</h5><button class="lnk" id="bagbtn">내 클럽 거리 <span>${MYB?"내가 넣은 거리":"기본 거리"} ›</span></button></div><p class="note" id="gpsst" style="text-align:center"></p><p class="note" style="text-align:center">버전 12월 9일 13차</p>`}
 let pend={d:270,s:10};
 function drawEd(){const order=[7,0,1,6,-1,2,5,4,3];$("comp").innerHTML=order.map(k=>k<0?`<div class="mid">바람이<br>오는 쪽</div>`:`<button class="${pend.d==k*45?"on":""}" data-d="${k*45}">${DIRS[k]}</button>`).join("");
  $("spd").innerHTML=[0,5,10,15,20,30,40].map(v=>`<button class="${pend.s==v?"on":""}" data-s="${v}">${v}${v?"":" 무풍"}</button>`).join("")+`<div class="note" style="width:100%;text-align:center">km/h · 깃발이 살짝 흔들림 ≈10 · 쭉 펴짐 ≈20 · 펄럭이며 소리 ≈30+</div>`}
@@ -400,6 +405,50 @@ try{history.scrollRestoration="manual"}catch(_){}window.scrollTo(0,0);
 render();live();
 setTimeout(()=>{if(!CANPH||!navigator.onLine)return;try{if(localStorage.getItem("caddie-pre1"))return}catch(e){}const urls=new Set();for(const c of ["MC","JP"])D[c].forEach(h=>{const sp=SP[c][h.n-1],line=sp.line;let L=0;for(let i=1;i<line.length;i++)L+=Math.hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1]);const W=390,H=440,T0=along(line,Math.max(0,L-h.wh)),y0=T0[1]-6,gy=line[line.length-1][1],s=Math.min((H-BOT-TOPP)/(gy+22-y0),W/110),cx=W/2-((Math.min(...line.map(p=>p[0]))+Math.max(...line.map(p=>p[0])))/2)*s;for(const m of tiles(c,h.n,cx,s,y0,W,H).matchAll(/href="([^"]+)"/g))urls.add(m[1])});const list=[...urls];let i=0;const next=()=>{if(i>=list.length){try{localStorage.setItem("caddie-pre1","1")}catch(e){}return}fetch(list[i++],{mode:"no-cors"}).catch(()=>{}).finally(next)};for(let k=0;k<4;k++)next()},4000);
 setInterval(live,600000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)live()});
+
+/* ===== 실시간 캐디: GPS 내 위치 → 지금 여기서 공략 (12월 9일 13차) ===== */
+var RE=6371000,RD=Math.PI/180,ME=null,LIE="F",LIEP=null,TAP={},manualAt=0,gWatch=null,gErr="";
+function toHole(c,n,lat,lon){const o=ORG[c][n-1],kx=RE*RD*Math.cos(o[0]*RD),ky=RE*RD,an=Math.atan2((o[3]-o[1])*kx,(o[2]-o[0])*ky),ca=Math.cos(an),sa=Math.sin(an),E=(lon-o[1])*kx,N=(lat-o[0])*ky;return [E*ca-N*sa,E*sa+N*ca]}
+function lineD(p,line){let best={d:1e9,a:0},acc=0;for(let i=0;i<line.length-1;i++){const a=line[i],b=line[i+1],vx=b[0]-a[0],vy=b[1]-a[1],L2=vx*vx+vy*vy,L=Math.sqrt(L2);let t=L2?((p[0]-a[0])*vx+(p[1]-a[1])*vy)/L2:0;t=Math.max(0,Math.min(1,t));const d=Math.hypot(p[0]-a[0]-vx*t,p[1]-a[1]-vy*t);if(d<best.d)best={d,a:acc+L*t};acc+=L}best.L=acc;return best}
+function whereAmI(lat,lon){let b=null;for(let i=0;i<18;i++){const h=D[C][i],line=SP[C][i].line,p=toHole(C,h.n,lat,lon),r=lineD(p,line);if(r.d<55&&(!b||r.d<b.d))b={n:h.n,p,d:r.d,a:r.a,L:r.L}}return b}
+function onPos(e){const c=e.coords,w=whereAmI(c.latitude,c.longitude);gErr="";const prev=ME;ME=w?{...w,acc:Math.round(c.accuracy||0)}:{n:0,acc:Math.round(c.accuracy||0)};
+ if(ME.n&&LIEP&&Math.hypot(ME.p[0]-LIEP[0],ME.p[1]-LIEP[1])>20){LIE="F";LIEP=null}
+ if(ME.n&&ME.n!=cur+1&&Date.now()-manualAt>90000&&(!prev||prev.n!=ME.n))go(ME.n-1);
+ liveAll();gpsSt()}
+function gpsSt(){const el=$("gpsst");if(el)el.textContent=gErr?`내 위치: ${gErr}`:ME?(ME.n?`내 위치: ${ME.n}번 홀 (오차 약 ${ME.acc}m)`:"내 위치: 켜짐 · 코스 밖"):"내 위치: 찾는 중"}
+function gStart(){if(!navigator.geolocation||gWatch!==null)return;gWatch=navigator.geolocation.watchPosition(onPos,er=>{gErr=er.code==1?"허용 안 됨 — 폰 설정에서 위치 허용":"못 찾음";gpsSt()},{enableHighAccuracy:true,maximumAge:3000,timeout:30000})}
+function gStop(){if(gWatch!==null){navigator.geolocation.clearWatch(gWatch);gWatch=null}}
+document.addEventListener("visibilitychange",()=>{document.hidden?gStop():gStart()});
+["prev","next","nums"].forEach(id=>$(id).addEventListener("click",()=>{manualAt=Date.now()},true));$("deck").addEventListener("touchstart",()=>{manualAt=Date.now()},{passive:true});
+function liveAll(){document.querySelectorAll(".live").forEach(el=>{const n=+el.id.slice(2),h=D[C][n-1];const v=liveHtml(h);if(el._v!==v){el._v=v;el.innerHTML=v}const s=document.querySelector(`#h${n} svg[data-i]`);if(s&&s._k!==(ME&&ME.p?ME.p.map(Math.round).join():"")+JSON.stringify(TAP[n]||0)){s._k=(ME&&ME.p?ME.p.map(Math.round).join():"")+JSON.stringify(TAP[n]||0);ovDraw(s,h)}})}
+function liveHtml(h){if(!ME||!ME.n)return "";
+ if(ME.n!=h.n)return h.n==cur+1?`<button class="go" data-gohole="${ME.n}">📍 지금 ${ME.n}번 홀에 계세요 → 그 홀로</button>`:"";
+ const line=SP[C][h.n-1].line,gl=line[line.length-1],rem=Math.round(Math.hypot(gl[0]-ME.p[0],gl[1]-ME.p[1])),tl=h[tee()],teeAt=ME.L-tl;
+ const w=windFor(h.n),G=h.G||[0,0],fr=Math.max(0,rem-G[1]),bk=rem-G[0];
+ const hd=`<div class="lh">📍 지금 여기서<small>GPS 오차 약 ${ME.acc}m</small></div>`,dd=`<div class="ld"><span>앞<b>${fr}</b></span><span class="c">가운데<b>${rem}</b></span><span>뒤<b>${bk}</b></span></div>`;let o=hd;
+ if(ME.a<teeAt+12&&ME.L-ME.a>tl-25)return o+dd+`<div class="lhz">티잉 구역이에요 — 아래 홀 작전대로 치세요.</div>`;
+ const lieH=`<div class="lie">${[["F","페어웨이"],["R","러프"],["B","벙커"],["T","나무 뒤"]].map(([k,n])=>`<button data-lie="${k}" class="${LIE==k?"on":""}">${n}</button>`).join("")}</div>`;o+=`<div class="plan">`;
+ const B=bag().filter(c=>c[0]!="드라이버"),maxC=LIE=="B"?(B.find(c=>c[0]=="5번 아이언")||B[0]):B[0],ex=LIE=="R"?[5,"러프"]:LIE=="B"?[8,"벙커"]:null,zb=ME.L-ME.a;
+ const hz=h.hz.filter(z=>z[2]<zb-5&&z[2]>-30&&(z[0]=="W"?z[4]<=60:z[4]<=30)).map(z=>({t:z[0]=="W"?"물":"벙커",sd:z[4]<=6?"정면":z[3]=="L"?"왼쪽":"오른쪽",a:Math.max(0,Math.round(zb-z[2])),b:Math.round(zb-z[1]),o:z[4]})).filter(z=>z.a<260).sort((x,y)=>x.a-y.a);
+ if(LIE=="T"){const out=Math.min(60,rem-40);o+=`<div class="row"><span class="k">빼기</span><span class="club">7번 아이언 낮게</span><span class="d">${Math.max(20,out)}m</span></div><div class="sub">나무 뒤 — 무리 말고 가장 넓은 페어웨이 쪽으로 낮게 굴려서 빼기. 그다음 그린까지 약 ${rem-Math.max(20,out)}m</div>`}
+ else{const probe=appr("지금",rem,h,w,ex);const adj=+((probe.match(/보정 (\d+)m/)||[])[1]||rem);
+  if(adj<=maxC[1]+5)o+=probe+(LIE=="B"?`<div class="sub">벙커 — 공 먼저 깨끗하게, 하이브리드·우드 대신 아이언</div>`:LIE=="R"?`<div class="sub">러프 — 스핀이 안 걸려 굴러감. 그린 앞쪽에 떨궈서 굴리기</div>`:"");
+  else{let L=Math.min(maxC[1],Math.max(0,rem-90));const bad=hz.find(z=>z.o<=25&&L>=z.a-5&&L<=z.b+5);let note="";if(bad){if(bad.b+8<=maxC[1]&&rem-(bad.b+8)>=40){L=bad.b+8;note=` · ${bad.sd} ${bad.t} 넘겨서`}else{L=Math.max(30,bad.a-8);note=` · ${bad.sd} ${bad.t} 앞에 멈추기`}}
+   const c=clubFor(L,1)||maxC[0];o+=`<div class="row"><span class="k">끊기</span><span class="club">${c.replace("하이브리드","하이")}</span><span class="d">${L}m</span></div><div class="sub">한 번에 못 감 — 그린까지 약 ${rem-L}m 남기기${note}</div>`}}
+ o+=`</div>`+lieH+dd;const side=h.hz.filter(z=>z[0]=="W"&&z[4]<=60&&z[1]<=zb&&z[2]>=zb-5).map(z=>z[3]=="L"?"왼쪽":"오른쪽");if(hz.length||side.length)o+=`<div class="lhz">${side.length?`옆에 물(${[...new Set(side)].join("·")}) — 그쪽으로 휘면 위험. `:""}${hz.length?"앞 위험: "+hz.slice(0,3).map(z=>`${z.sd} ${z.t} ${z.a}m${z.b>z.a+3?` (넘기려면 ${z.b}m)`:""}`).join(" · "):""}</div>`;
+ return o}
+document.addEventListener("click",e=>{const lb=e.target.closest("[data-lie]");if(lb){LIE=lb.dataset.lie;LIEP=ME&&ME.p?[...ME.p]:null;liveAll();return}
+ const gb=e.target.closest("[data-gohole]");if(gb){manualAt=0;go(+gb.dataset.gohole-1);return}
+ const sv=e.target.closest("svg[data-i]");if(sv&&sv._m&&!e.target.closest("button")){const pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sv.getScreenCTM().inverse()),m=sv._m,n=+sv.dataset.i+1;
+  const x=(q.x-m.cx)/m.s,y=m.y0+(m.H-BOT-q.y)/m.s,t=TAP[n];if(t&&Math.hypot(t[0]-x,t[1]-y)*m.s<22)delete TAP[n];else TAP[n]=[x,y];ovDraw(sv,D[C][n-1])}});
+function ovDraw(svg,h){if(!TAP)return;const old=svg.querySelector("g.ov");if(old)old.remove();const m=svg._m;if(!m)return;const X=x=>m.cx+x*m.s,Y=y=>m.H-BOT-(y-m.y0)*m.s;let g="";
+ const here=ME&&ME.n==h.n?ME.p:null,from=here||m.T0,t=TAP[h.n],gl=m.gl;
+ const pill=(x,y,txt,bg,fg)=>`<rect x="${x-30}" y="${y-15}" width="60" height="30" rx="10" fill="${bg}" stroke="#0e1a2b" stroke-width="1.5"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="18" font-weight="900" fill="${fg}">${txt}</text>`;
+ if(here&&!t){const d=Math.round(Math.hypot(gl[0]-here[0],gl[1]-here[1]));g+=`<line x1="${X(here[0])}" y1="${Y(here[1])}" x2="${X(gl[0])}" y2="${Y(gl[1])}" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 5"/>`+pill(X(here[0])+(X(gl[0])-X(here[0]))*.45-38,Y(here[1])+(Y(gl[1])-Y(here[1]))*.45,d+"m","#3d7bd9","#fff")}
+ if(t){const d1=Math.round(Math.hypot(t[0]-from[0],t[1]-from[1])),d2=Math.round(Math.hypot(gl[0]-t[0],gl[1]-t[1]));g+=`<line x1="${X(from[0])}" y1="${Y(from[1])}" x2="${X(t[0])}" y2="${Y(t[1])}" stroke="#ffd400" stroke-width="3"/><line x1="${X(t[0])}" y1="${Y(t[1])}" x2="${X(gl[0])}" y2="${Y(gl[1])}" stroke="#ffd400" stroke-width="3" stroke-dasharray="7 5"/><circle cx="${X(t[0])}" cy="${Y(t[1])}" r="11" fill="none" stroke="#ffd400" stroke-width="3"/><circle cx="${X(t[0])}" cy="${Y(t[1])}" r="3" fill="#ffd400"/>`+pill((X(from[0])+X(t[0]))/2-36,(Y(from[1])+Y(t[1]))/2,d1+"m","#ffd400","#111")+pill((X(t[0])+X(gl[0]))/2+36,(Y(t[1])+Y(gl[1]))/2,d2+"m","#ffd400","#111")}
+ if(here)g+=`<circle cx="${X(here[0])}" cy="${Y(here[1])}" r="${Math.max(10,Math.min(40,ME.acc*m.s))}" fill="#3d7bd9" opacity=".2"/><circle cx="${X(here[0])}" cy="${Y(here[1])}" r="9" fill="#3d7bd9" stroke="#fff" stroke-width="3"/>`;
+ if(g)svg.insertAdjacentHTML("beforeend",`<g class="ov">${g}</g>`)}
+gStart();gpsSt();
 }
 </script>
 <script>
