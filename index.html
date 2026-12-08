@@ -36,18 +36,19 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .hcrs{font-size:16px;font-weight:800;color:#cfe0f5;margin:0 2px 6px}
 .hrow{display:flex;gap:8px}
 .stats{flex:1;display:flex;gap:6px}
+.stats div,.setb,.nums button,.foot #prev{box-shadow:inset 0 0 0 2px #4b6488}
 .stats div{flex:1;height:60px;border-radius:14px;background:var(--tile);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
 .stats small{font-size:13px;font-weight:800;color:var(--tlab);margin-bottom:3px}
 .stats b{font-size:25px;font-weight:900;white-space:nowrap}
 .stats .ds b{color:var(--grn)}
-.stats .hd.hard{background:#e8590c;color:#fff}.stats .hd.hard small{color:#fff}
+.stats .hd.hard{background:#e8590c;color:#fff;box-shadow:inset 0 0 0 2px #ffb187}.stats .hd.hard small{color:#fff}
 .setb{flex:none;width:60px;height:60px;border:0;border-radius:14px;background:var(--tile);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:800}
 .setb svg{width:24px;height:24px}
 .nums{display:flex;gap:6px;overflow-x:auto;margin:8px -12px 0;padding:0 12px;scrollbar-width:none}
 .nums::-webkit-scrollbar{display:none}
 .nums button{flex:none;width:50px;height:54px;border-radius:14px;border:0;background:var(--tile);color:#fff;font-weight:900;font-size:20px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .nums button i{font-style:normal;font-size:12px;font-weight:800;color:var(--tlab)}
-.nums button.on{background:var(--acc);color:#0e1a2b}.nums button.on i{color:#0e1a2b}
+.nums button.on{background:var(--acc);color:#0e1a2b;box-shadow:inset 0 0 0 3px #ffffff}.nums button.on i{color:#0e1a2b}
 .foot{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--hd)}
 .foot button{flex:1;height:68px;border:0;border-radius:18px;font-size:24px;font-weight:900}
 .foot #prev{flex:0 0 38%;background:var(--tile);color:#fff}.foot #next{background:var(--acc);color:#0e1a2b}
@@ -149,8 +150,7 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .plan .sub{margin:0 0 4px 60px;font-size:18px;color:#cfe0f5;line-height:1.4}
 .plan .wl{margin:0 0 6px 60px;font-size:18px;font-weight:800;color:var(--warn);line-height:1.4}
 .plan .wadv{grid-column:2/4;font-size:14.5px;font-weight:700;color:var(--warn);margin-top:2px}
-.gline{display:flex;gap:14px;flex-wrap:wrap;font-size:18px;color:var(--mut);padding:12px 0 6px}
-.gline b{color:var(--ink)}
+.gline{padding:12px 0 6px}.gline .gl0{display:block;font-size:16px;font-weight:800;color:var(--mut);margin-bottom:6px}.g3{display:flex;gap:8px}.g3 span{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:14px;background:var(--soft);box-shadow:inset 0 0 0 2px #4b6488;font-size:15px;font-weight:800;color:var(--mut)}.g3 b{font-size:28px;font-weight:900;color:#fff;line-height:1.1}.g3 .gc{background:#3ddc84;box-shadow:none;color:#0e1a2b}.g3 .gc b{color:#0e1a2b}
 .dt{border-top:8px solid var(--soft);margin:14px calc(-1*max(4vw,16px)) 0;padding:6px max(4vw,16px) 0}
 .dt h4{margin:20px 0 4px;font-size:21px;color:var(--ink);font-weight:900}
 .dt p{margin:0;font-size:23px;line-height:1.55}
@@ -258,8 +258,8 @@ function drawGreen(svg,h,w,tl,W,H){const sp=SP[C][h.n-1],line=sp.line,gl=line[li
   g+=`<line x1="${X(Math.min(...xs))-6}" y1="${yy}" x2="${lx}" y2="${yy}" stroke="${lc}" stroke-width="2" stroke-dasharray="3 4" opacity=".9"/><rect x="${lx}" y="${yy-16}" width="94" height="32" rx="10" fill="rgba(6,26,16,.88)"/><text x="${lx+47}" y="${yy+6}" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">${lab} ${tl-dd}m</text>`}}
  g+=`<line x1="${GX}" y1="${GY}" x2="${GX}" y2="${GY-34}" stroke="${lc}" stroke-width="2.5"/><path d="M${GX} ${GY-34} l18 6 l-18 6z" fill="var(--warn)"/>`;
  if(h.gg>=3){const o=ORG[C][h.n-1],rd=Math.PI/180,kx=Math.cos(o[0]*rd),hb=Math.atan2((o[3]-o[1])*kx,o[2]-o[0])/rd;const ang=((h.gf-hb-la/rd)%360+360)%360;const gc=gp?R(cen(gp)):gl;const cxp=X(gc[0]),cyp=Y(gc[1])+16;
-  const al=Math.min(70,Math.max(44,(mxx-mnx)*s*.3)),od=al/2+46;g+=`<circle cx="${cxp}" cy="${cyp}" r="${al/2+8}" fill="rgba(6,26,16,.45)"/>`+arrow(cxp,cyp,ang,al,"#ff8a3d");}
- g+=`<rect x="10" y="${H-BOT-40}" width="150" height="30" rx="15" fill="rgba(6,26,16,.78)"/><text x="85" y="${H-BOT-19}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">▲ 공 오는 방향</text>`+(h.gg>=3?`<rect x="10" y="${H-BOT-76}" width="150" height="30" rx="15" fill="#ff8a3d"/><text x="85" y="${H-BOT-55}" text-anchor="middle" font-size="15" font-weight="900" fill="#1f2522">➜ 주황 = 낮은 쪽</text>`:"")+(ph?`<text x="${W-8}" y="${H-6}" text-anchor="end" font-size="9.5" font-weight="700" fill="#fff" opacity=".85">Sourced from LINZ · CC BY 4.0</text>`:"");
+  const al=Math.min(70,Math.max(44,(mxx-mnx)*s*.3)),od=al/2+46;const ar=ang*Math.PI/180,ddx=Math.sin(ar),ddy=-Math.cos(ar),Rg=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))*s*.42;if(gp)g+=`<defs><linearGradient id="gh${C}${h.n}" gradientUnits="userSpaceOnUse" x1="${cxp-ddx*Rg}" y1="${cyp-ddy*Rg}" x2="${cxp+ddx*Rg}" y2="${cyp+ddy*Rg}"><stop offset="0" stop-color="#e03131"/><stop offset=".5" stop-color="#ffd43b" stop-opacity=".15"/><stop offset="1" stop-color="#1c7ed6"/></linearGradient></defs><polygon points="${P(gp)}" fill="url(#gh${C}${h.n})" fill-opacity=".9"/>`;g+=`<circle cx="${cxp}" cy="${cyp}" r="${al/2+4}" fill="rgba(6,26,16,.28)"/>`+arrow(cxp,cyp,ang,al,"#ffffff");}
+ g+=`<rect x="10" y="${H-BOT-40}" width="150" height="30" rx="15" fill="rgba(6,26,16,.78)"/><text x="85" y="${H-BOT-19}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">▲ 공 오는 방향</text>`+(h.gg>=3?`<rect x="10" y="${H-BOT-76}" width="150" height="30" rx="15" fill="#0e1a2b"/><text x="85" y="${H-BOT-55}" text-anchor="middle" font-size="15" font-weight="900"><tspan fill="#ff6b6b">빨강 높음</tspan><tspan fill="#fff"> · </tspan><tspan fill="#74c0fc">파랑 낮음</tspan></text>`:"")+(ph?`<text x="${W-8}" y="${H-6}" text-anchor="end" font-size="9.5" font-weight="700" fill="#fff" opacity=".85">Sourced from LINZ · CC BY 4.0</text>`:"");
  svg.innerHTML=g}
 function draw(svg,h,w,tl){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;if(GV==h.n)return drawGreen(svg,h,w,tl,W,H);const sp=SP[C][h.n-1];const line=sp.line;
  let L=0;for(let i=1;i<line.length;i++)L+=Math.hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1]);
@@ -274,7 +274,8 @@ function draw(svg,h,w,tl){const W=svg.clientWidth,H=svg.clientHeight;if(!W)retur
   for(const k of "WFBG")for(const [t,p] of sp.f)if(t==k){const c=pc[t];g+=`<polygon points="${P(p)}" fill="${c[0]}" fill-opacity="${c[2]}" stroke="${c[1]}" stroke-width="${c[3]}" stroke-opacity=".9"/>`}}
  if(!(PLAN[C][h.n-1]||[])[0]&&!(T=="wl"&&h.par!=3))g+=`<polyline points="${P([[T0[0],T0[1]],...line.filter((q,i)=>{let d=0;for(let j=1;j<=i;j++)d+=Math.hypot(line[j][0]-line[j-1][0],line[j][1]-line[j-1][1]);return d>off})])}" fill="none" stroke="${ph?"#fff":"var(--ink)"}" stroke-width="${ph?2:1.5}" stroke-dasharray="4 5" opacity="${ph?.9:.55}"/>`;
  for(const d of [100,150,200,250,300,350,400]){if(d>tl-40)break;const q=along(line,off+d);const nx=Math.cos(q[2]),ny=-Math.sin(q[2]);const r=22;
-  const lx=X(q[0]+nx*r)+4,ly=Y(q[1]+ny*r);g+=`<line x1="${X(q[0]-nx*r)}" y1="${Y(q[1]-ny*r)}" x2="${X(q[0]+nx*r)}" y2="${ly}" stroke="${ph?"#fff":"var(--ink)"}" stroke-width="${ph?1.5:1}" opacity="${ph?.85:.35}"/>`+(ph?`<rect x="${lx-2}" y="${ly-12}" width="42" height="24" rx="8" fill="rgba(6,26,16,.82)"/><text x="${lx+19}" y="${ly+6}" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">${d}</text>`:`<text x="${lx}" y="${ly+6}" font-size="17" font-weight="900" fill="var(--ink)" opacity=".8">${d}</text>`)}
+  const DC={100:["#e03131","#fff"],150:["#ffffff","#111"],200:["#1c7ed6","#fff"],250:["#ffd400","#111"]}[d]||["#495057","#fff"];
+  const lx=X(q[0]+nx*r)+4,ly=Y(q[1]+ny*r);g+=`<line x1="${X(q[0]-nx*r)}" y1="${Y(q[1]-ny*r)}" x2="${X(q[0]+nx*r)}" y2="${ly}" stroke="#0e1a2b" stroke-width="6.5" stroke-linecap="round" opacity=".55"/><line x1="${X(q[0]-nx*r)}" y1="${Y(q[1]-ny*r)}" x2="${X(q[0]+nx*r)}" y2="${ly}" stroke="${DC[0]}" stroke-width="3.5" stroke-linecap="round"/><rect x="${lx-2}" y="${ly-13}" width="44" height="26" rx="9" fill="${DC[0]}" stroke="#0e1a2b" stroke-width="1.5"/><text x="${lx+20}" y="${ly+6}" text-anchor="middle" font-size="17" font-weight="900" fill="${DC[1]}">${d}</text>`}
  const pl0=PLAN[C][h.n-1];let pl=pl0;if(T=="wl"&&h.par!=3){const W=wPlan(h,tl);pl=null;const pts=[[T0[0],T0[1]]];for(const s of W.shots){const q=along(line,off+s[3]);pts.push([q[0],q[1]])}pts.push(line[line.length-1]);g+=`<polyline points="${P(pts)}" fill="none" stroke="#ffd54a" stroke-width="3" stroke-linejoin="round"/>`;for(const Q of pts.slice(1,-1))g+=`<circle cx="${X(Q[0])}" cy="${Y(Q[1])}" r="${Math.max(9,12*s)}" fill="#ffd54a" fill-opacity=".35" stroke="#ffd54a" stroke-width="3"/>`}
  if(pl&&pl[0]){const tg=(d,a)=>{const q=along(line,off+d);return [q[0]+Math.cos(q[2])*a,q[1]-Math.sin(q[2])*a]};const A=tg(pl[1],pl[2]);const pts=[[T0[0],T0[1]],A];let lp=typeof pl[4]=="number"?Math.max(pl[1]+60,tl-(h.wh-pl[4])):0;if(lp){const B=tg(lp,0);pts.push(B)}pts.push(line[line.length-1]);
   g+=`<polyline points="${P(pts)}" fill="none" stroke="#ffd54a" stroke-width="3" stroke-linejoin="round"/>`;for(const [k,Q] of [[pl[1],A],...(lp?[[lp,pts[2]]]:[])]){g+=`<circle cx="${X(Q[0])}" cy="${Y(Q[1])}" r="${Math.max(9,12*s)}" fill="#ffd54a" fill-opacity=".35" stroke="#ffd54a" stroke-width="3"/><circle cx="${X(Q[0])}" cy="${Y(Q[1])}" r="3" fill="#ffd54a"/>`}}
@@ -303,7 +304,7 @@ function card(h,i){const tl=h[tee()],w=windFor(h.n),tips=TIPS[C][i],e=elTxt(h.el
   <div class="wchip${w.g>40?" gust":""}">${wArrow(w,h.tee)}<div><b>${dirName(w.d)}풍 ${Math.round(w.s)}km/h</b>${w.g>40?`<small>돌풍 ${Math.round(w.g)}</small>`:""}</div></div>
   <button class="gvb" data-gv="${h.n}">${GV==h.n?"홀 전체 보기":"그린 보기"}</button><div class="mtags">${si<=4?`<span class="mtag hard">어려운 홀</span>`:""}${e?`<span class="mtag">${e.replace("약 ","")}</span>`:""}</div></div>
  <div class="sheet">${plan}
- ${front?`<div class="gline"><span>그린 앞 <b>${front}m</b></span><span>뒤 <b>${back}m</b></span>${h.par==3?"":`<span>티에서 핀 <b>${tl}m</b></span>`}</div>`:""}
+ ${front?`<div class="gline"><span class="gl0">그린까지</span><div class="g3"><span>앞<b>${front}</b></span><span class="gc">가운데<b>${tl}</b></span><span>뒤<b>${back}</b></span></div></div>`:""}
  <div class="dt">
  <h4>${T=="wl"?"홀 특징 (남자 티 기준 설명)":h.par==3?"공략":"티샷"}</h4><p>${tips[0]}</p>
  <h4>${T=="wl"?"그린 공략":h.par==3?"공략 포인트":"세컨·그린 공략"}</h4><p>${tips[1]}</p>
@@ -334,7 +335,7 @@ function drawSt(){const w0=man&&man.c===C?{...man}:fcAt(C,teeTime(C,1)),wl=fcAt(
  ${CANPH?`<div class="sg"><h5>지도</h5><div class="seg full"><button data-ph="1" class="${PHOTO?"on":""}">항공사진</button><button data-ph="0" class="${PHOTO?"":"on"}">그림 (햇빛 강할 때)</button></div></div>`:""}
  <div class="sg"><h5>날씨 · ${+FC[C].date.slice(5,7)}월 ${+FC[C].date.slice(8)}일</h5><p style="color:var(--ink);font-size:16px;margin:0 0 4px">${man&&man.c===C?`직접 입력: ${dirName(man.d)}풍 ${man.s}km/h`:`${wxTxt(w0.c)} ${Math.round(w0.t)}~${Math.round(wl.t)}° · 비 ${w0.p}% · ${dirName(w0.d)}풍 ${Math.round(w0.s)}→${Math.round(wl.s)}km/h${Math.max(w0.g,wl.g)>40?` · 돌풍 ${Math.round(Math.max(w0.g,wl.g))}`:""}`}</p><p class="note" style="margin:0 0 10px">${LIVE[C]?`실시간 자동 반영 (${LIVE[C].at} 기준)`:FC.updated+" 기준 · 인터넷 되면 자동 갱신"}</p>
  <button class="lnk" id="wxbtn">바람 직접 입력 <span>깃발 보고 맞추기 ›</span></button></div>
- <div class="sg"><h5>클럽</h5><button class="lnk" id="bagbtn">내 클럽 거리 <span>${MYB?"내가 넣은 거리":"기본 거리"} ›</span></button></div><p class="note" style="text-align:center">버전 12월 9일 4차</p>`}
+ <div class="sg"><h5>클럽</h5><button class="lnk" id="bagbtn">내 클럽 거리 <span>${MYB?"내가 넣은 거리":"기본 거리"} ›</span></button></div><p class="note" style="text-align:center">버전 12월 9일 5차</p>`}
 let pend={d:270,s:10};
 function drawEd(){const order=[7,0,1,6,-1,2,5,4,3];$("comp").innerHTML=order.map(k=>k<0?`<div class="mid">바람이<br>오는 쪽</div>`:`<button class="${pend.d==k*45?"on":""}" data-d="${k*45}">${DIRS[k]}</button>`).join("");
  $("spd").innerHTML=[0,5,10,15,20,30,40].map(v=>`<button class="${pend.s==v?"on":""}" data-s="${v}">${v}${v?"":" 무풍"}</button>`).join("")+`<div class="note" style="width:100%;text-align:center">km/h · 깃발이 살짝 흔들림 ≈10 · 쭉 펴짐 ≈20 · 펄럭이며 소리 ≈30+</div>`}
