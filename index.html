@@ -2,10 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>내 캐디</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0b4aa2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="내 캐디">
@@ -19,9 +19,11 @@
    PICTURE: 위에서 본 홀 그림 (티→그린, 벙커/물, 바람 화살표)
    COLOUR and TYPE: 페어웨이 초록, 모래, 물 파랑, 경고 주황 / Noto Sans KR 크게
    LAYOUT: 위 고정 바(코스·홀 번호), 홀 카드 좌우 넘김, 큰 이전/다음 버튼 */
-:root{color-scheme:light dark;--hd:light-dark(#1f2522,#262e2a);--ui:light-dark(#1f2522,#f2f2ee);--uit:light-dark(#ffffff,#111513);--pane:light-dark(#ffffff,#141a17);--soft:light-dark(#f0f1ec,#222a26);--acc:#ffd54a;--bg:light-dark(#f4f1e8,#0f1a14);--card:light-dark(#fffdf7,#16251c);--ink:light-dark(#14251b,#eef3ea);--mut:light-dark(#5b6b60,#9db0a2);--g:light-dark(#1f6b3a,#4fbf74);--gd:light-dark(#0f3d22,#0a2a17);--fw:light-dark(#cfe6c4,#2a4a33);--rough:light-dark(#e6efdc,#1c3123);--sand:light-dark(#e9d39a,#b59a5a);--wat:light-dark(#5aa7d6,#3c86b8);--warn:light-dark(#c2410c,#fb923c);--line:light-dark(#d9d3c2,#2c3d31)}
+:root{color-scheme:light dark;--hd:#0b4aa2;--ui:light-dark(#1f2522,#f2f2ee);--uit:light-dark(#ffffff,#111513);--pane:light-dark(#ffffff,#141a17);--soft:light-dark(#f0f1ec,#222a26);--acc:#ffd54a;--bg:light-dark(#f4f1e8,#0f1a14);--card:light-dark(#fffdf7,#16251c);--ink:light-dark(#14251b,#eef3ea);--mut:light-dark(#5b6b60,#9db0a2);--g:light-dark(#1f6b3a,#4fbf74);--gd:light-dark(#0f3d22,#0a2a17);--fw:light-dark(#cfe6c4,#2a4a33);--rough:light-dark(#e6efdc,#1c3123);--sand:light-dark(#e9d39a,#b59a5a);--wat:light-dark(#5aa7d6,#3c86b8);--warn:light-dark(#c2410c,#fb923c);--line:light-dark(#d9d3c2,#2c3d31)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+html,body{max-width:100%;overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
@@ -31,25 +33,25 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 <body>
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--hd);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 10px}
-.hcrs{font-size:15px;font-weight:700;color:#ffffffb0;margin:0 2px 6px}
+.hcrs{font-size:16px;font-weight:800;color:#ffffff;margin:0 2px 6px}
 .hrow{display:flex;gap:8px}
 .stats{flex:1;display:flex;gap:6px}
-.stats div{flex:1;height:60px;border-radius:14px;background:#ffffff14;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
-.stats small{font-size:13px;font-weight:700;color:#ffffffa0;margin-bottom:3px}
+.stats div{flex:1;height:60px;border-radius:14px;background:#ffffff;color:#0b1f3a;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.stats small{font-size:13px;font-weight:800;color:#3d5a80;margin-bottom:3px}
 .stats b{font-size:25px;font-weight:900;white-space:nowrap}
-.stats .ds b{color:var(--acc)}
-.stats .hd.hard{background:#c2410c}.stats .hd.hard small{color:#ffffffd0}
-.setb{flex:none;width:60px;height:60px;border:0;border-radius:14px;background:#ffffff14;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:800}
+.stats .ds b{color:#0b4aa2}
+.stats .hd.hard{background:#e8590c;color:#fff}.stats .hd.hard small{color:#fff}
+.setb{flex:none;width:60px;height:60px;border:0;border-radius:14px;background:#ffffff;color:#0b1f3a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:800}
 .setb svg{width:24px;height:24px}
 .nums{display:flex;gap:6px;overflow-x:auto;margin:8px -12px 0;padding:0 12px;scrollbar-width:none}
 .nums::-webkit-scrollbar{display:none}
-.nums button{flex:none;width:50px;height:54px;border-radius:14px;border:0;background:#ffffff14;color:#fff;font-weight:900;font-size:20px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.nums button i{font-style:normal;font-size:11.5px;font-weight:700;color:#ffffff99}
-.nums button.on{background:var(--acc);color:#1f2522;box-shadow:0 0 0 3px #fff inset}.nums button.on i{color:#1f2522;opacity:.8}
+.nums button{flex:none;width:50px;height:54px;border-radius:14px;border:0;background:#ffffff;color:#0b1f3a;font-weight:900;font-size:20px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.nums button i{font-style:normal;font-size:12px;font-weight:800;color:#3d5a80}
+.nums button.on{background:var(--acc);color:#0b1f3a;box-shadow:0 0 0 3px #0b1f3a inset}.nums button.on i{color:#0b1f3a}
 .foot{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--hd)}
 .foot button{flex:1;height:68px;border:0;border-radius:18px;font-size:24px;font-weight:900}
-.foot #prev{flex:0 0 38%;background:#ffffff;color:#1f2522}.foot #next{background:var(--acc);color:#1f2522}
-.foot button:disabled{opacity:.3}
+.foot #prev{flex:0 0 38%;background:#ffffff;color:#0b1f3a}.foot #next{background:var(--acc);color:#1f2522}
+.foot button:disabled{opacity:.45}
 </style>
 <header class="top">
  <div class="hcrs" id="tC"></div><div class="hrow"><div class="stats"><div><small>파</small><b id="tP"></b></div><div class="ds"><small>거리</small><b id="tS"></b></div><div class="hd" id="tIb"><small>핸디캡</small><b id="tI"></b></div></div><button class="setb" id="setbtn" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>설정</button></div>
@@ -59,7 +61,7 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 <style>
 .ed{display:none;position:fixed;inset:0;z-index:30;overflow-y:auto;background:var(--pane);padding:0 max(4vw,14px) calc(40px + env(safe-area-inset-bottom))}
 .ed.open{display:block}
-.edtop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;margin:0 calc(-1*max(4vw,14px)) 14px;padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 10px;background:#1f2522;color:#fff}
+.edtop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;margin:0 calc(-1*max(4vw,14px)) 14px;padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 10px;background:#0b4aa2;color:#fff}
 .edtop .back{min-height:56px;padding:0 18px;border:0;border-radius:14px;background:#ffd54a;color:#0f3d22;font-weight:900;font-size:20px}
 .edtop b{font-size:22px}
 .seg{display:inline-flex;border:0;border-radius:14px;overflow:hidden;background:var(--soft);padding:4px;gap:4px}
@@ -332,7 +334,7 @@ function drawSt(){const w0=man&&man.c===C?{...man}:fcAt(C,teeTime(C,1)),wl=fcAt(
  ${CANPH?`<div class="sg"><h5>지도</h5><div class="seg full"><button data-ph="1" class="${PHOTO?"on":""}">항공사진</button><button data-ph="0" class="${PHOTO?"":"on"}">그림 (햇빛 강할 때)</button></div></div>`:""}
  <div class="sg"><h5>날씨 · ${+FC[C].date.slice(5,7)}월 ${+FC[C].date.slice(8)}일</h5><p style="color:var(--ink);font-size:16px;margin:0 0 4px">${man&&man.c===C?`직접 입력: ${dirName(man.d)}풍 ${man.s}km/h`:`${wxTxt(w0.c)} ${Math.round(w0.t)}~${Math.round(wl.t)}° · 비 ${w0.p}% · ${dirName(w0.d)}풍 ${Math.round(w0.s)}→${Math.round(wl.s)}km/h${Math.max(w0.g,wl.g)>40?` · 돌풍 ${Math.round(Math.max(w0.g,wl.g))}`:""}`}</p><p class="note" style="margin:0 0 10px">${LIVE[C]?`실시간 자동 반영 (${LIVE[C].at} 기준)`:FC.updated+" 기준 · 인터넷 되면 자동 갱신"}</p>
  <button class="lnk" id="wxbtn">바람 직접 입력 <span>깃발 보고 맞추기 ›</span></button></div>
- <div class="sg"><h5>클럽</h5><button class="lnk" id="bagbtn">내 클럽 거리 <span>${MYB?"내가 넣은 거리":"기본 거리"} ›</span></button></div><p class="note" style="text-align:center">버전 12월 9일 1차</p>`}
+ <div class="sg"><h5>클럽</h5><button class="lnk" id="bagbtn">내 클럽 거리 <span>${MYB?"내가 넣은 거리":"기본 거리"} ›</span></button></div><p class="note" style="text-align:center">버전 12월 9일 3차</p>`}
 let pend={d:270,s:10};
 function drawEd(){const order=[7,0,1,6,-1,2,5,4,3];$("comp").innerHTML=order.map(k=>k<0?`<div class="mid">바람이<br>오는 쪽</div>`:`<button class="${pend.d==k*45?"on":""}" data-d="${k*45}">${DIRS[k]}</button>`).join("");
  $("spd").innerHTML=[0,5,10,15,20,30,40].map(v=>`<button class="${pend.s==v?"on":""}" data-s="${v}">${v}${v?"":" 무풍"}</button>`).join("")+`<div class="note" style="width:100%;text-align:center">km/h · 깃발이 살짝 흔들림 ≈10 · 쭉 펴짐 ≈20 · 펄럭이며 소리 ≈30+</div>`}
