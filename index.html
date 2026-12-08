@@ -267,11 +267,15 @@ function draw(svg,h,w,tl){const W=svg.clientWidth,H=svg.clientHeight;if(!W)retur
  const y0=T0[1]-6,y1=gy+22;const s=Math.min((H-BOT-TOPP)/(y1-y0),W/110);const cx=W/2-((Math.min(...line.map(p=>p[0]))+Math.max(...line.map(p=>p[0])))/2)*s;
  const X=x=>cx+x*s,Y=y=>H-BOT-(y-y0)*s,P=p=>p.map(q=>X(q[0]).toFixed(1)+","+Y(q[1]).toFixed(1)).join(" ");
  const ph=PHOTO&&navigator.onLine!==false;const col={F:"var(--fw)",G:"var(--g)",B:"var(--sand)",W:"var(--wat)"};let g="";
- g+=`<polyline points="${P(line)}" fill="none" stroke="var(--fw)" stroke-width="${Math.max(10,30*s)}" stroke-linejoin="round" stroke-linecap="round" opacity=".7"/>`;
- for(const k of "WFBG")for(const [t,p] of sp.f)if(t==k)g+=`<polygon points="${P(p)}" fill="${col[t]}" ${t=="W"?'opacity=".9"':""}/>`;
- if(ph){g+=tiles(C,h.n,cx,s,y0,W,H)+`<rect width="${W}" height="${H}" fill="#000" opacity=".22"/>`;
-  const pc={F:['none','#fff','.55',1.2],G:['#3fd46f','#fff','.5',2],B:['#f3d98c','#fff3c4','.55',1.6],W:['#4fa9ff','#bfe3ff','.35',1.8]};
-  for(const k of "WFBG")for(const [t,p] of sp.f)if(t==k){const c=pc[t];g+=`<polygon points="${P(p)}" fill="${c[0]}" fill-opacity="${c[2]}" stroke="${c[1]}" stroke-width="${c[3]}" stroke-opacity=".9"/>`}}
+ const id="m"+C+h.n,bw=70*s,RO=30*s,body=c=>`<polyline points="${P(line)}" fill="none" stroke="${c}" stroke-width="${bw}" stroke-linejoin="round" stroke-linecap="round"/>`+sp.f.filter(f=>f[0]!="B").map(f=>`<polygon points="${P(f[1])}" fill="${c}" stroke="${c}" stroke-width="${RO*2}" stroke-linejoin="round"/>`).join("");
+ g+=`<defs><filter id="${id}gy" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/></filter><mask id="${id}hb" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#000"/>${body("#fff")}</mask>
+ <pattern id="${id}mw" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><rect width="20" height="20" fill="#4f9d40"/><rect width="20" height="10" fill="#5cae4b"/></pattern>
+ <radialGradient id="${id}gr" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#c3f5a6"/><stop offset="1" stop-color="#8fdb78"/></radialGradient><radialGradient id="${id}sd" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#fbf0cf"/><stop offset="1" stop-color="#e7cf92"/></radialGradient></defs>
+ <rect width="${W}" height="${H}" fill="#6b7a6b"/>`;
+ if(ph)g+=`<g filter="url(#${id}gy)">${tiles(C,h.n,cx,s,y0,W,H)}</g><rect width="${W}" height="${H}" fill="#000" opacity=".12"/>`;
+ g+=`<g opacity=".55" transform="translate(0 3)">${body("#0f2a12")}</g>${body("#1b4520")}<g mask="url(#${id}hb)">`;
+ for(const k of "WFBG")for(const [t,p] of sp.f)if(t==k)g+=t=="F"?`<polygon points="${P(p)}" fill="#9ad884" stroke="#9ad884" stroke-width="${6*s*2+2}" stroke-linejoin="round"/><polygon points="${P(p)}" fill="url(#${id}mw)" stroke="url(#${id}mw)" stroke-width="${6*s*2}" stroke-linejoin="round"/>`:t=="W"?`<polygon points="${P(p)}" fill="#1f74d4" stroke="#0e4d96" stroke-width="1.5"/>`:t=="B"?`<polygon points="${P(p)}" fill="url(#${id}sd)" stroke="#fff6dc" stroke-width="1.2" stroke-linejoin="round"/>`:`<polygon points="${P(p)}" fill="url(#${id}gr)" stroke="#e6ffd6" stroke-width="2" stroke-linejoin="round"/>`;
+ g+=`</g><g transform="translate(${X(T0[0])} ${Y(T0[1])})"><rect x="-8" y="-5" width="16" height="10" rx="3" fill="#9fe08a" stroke="#cfeec2"/></g>`;
  if(!(PLAN[C][h.n-1]||[])[0]&&!(T=="wl"&&h.par!=3))g+=`<polyline points="${P([[T0[0],T0[1]],...line.filter((q,i)=>{let d=0;for(let j=1;j<=i;j++)d+=Math.hypot(line[j][0]-line[j-1][0],line[j][1]-line[j-1][1]);return d>off})])}" fill="none" stroke="${ph?"#fff":"var(--ink)"}" stroke-width="${ph?2:1.5}" stroke-dasharray="4 5" opacity="${ph?.9:.55}"/>`;
  for(const d of [100,150,200,250,300,350,400]){if(d>tl-40)break;const q=along(line,off+d);const nx=Math.cos(q[2]),ny=-Math.sin(q[2]);const r=22;
   const DC={100:["#e03131","#fff"],150:["#ffffff","#111"],200:["#1c7ed6","#fff"],250:["#ffd400","#111"]}[d]||["#495057","#fff"];
@@ -335,7 +339,7 @@ function drawSt(){const w0=man&&man.c===C?{...man}:fcAt(C,teeTime(C,1)),wl=fcAt(
  ${CANPH?`<div class="sg"><h5>지도</h5><div class="seg full"><button data-ph="1" class="${PHOTO?"on":""}">항공사진</button><button data-ph="0" class="${PHOTO?"":"on"}">그림 (햇빛 강할 때)</button></div></div>`:""}
  <div class="sg"><h5>날씨 · ${+FC[C].date.slice(5,7)}월 ${+FC[C].date.slice(8)}일</h5><p style="color:var(--ink);font-size:16px;margin:0 0 4px">${man&&man.c===C?`직접 입력: ${dirName(man.d)}풍 ${man.s}km/h`:`${wxTxt(w0.c)} ${Math.round(w0.t)}~${Math.round(wl.t)}° · 비 ${w0.p}% · ${dirName(w0.d)}풍 ${Math.round(w0.s)}→${Math.round(wl.s)}km/h${Math.max(w0.g,wl.g)>40?` · 돌풍 ${Math.round(Math.max(w0.g,wl.g))}`:""}`}</p><p class="note" style="margin:0 0 10px">${LIVE[C]?`실시간 자동 반영 (${LIVE[C].at} 기준)`:FC.updated+" 기준 · 인터넷 되면 자동 갱신"}</p>
  <button class="lnk" id="wxbtn">바람 직접 입력 <span>깃발 보고 맞추기 ›</span></button></div>
- <div class="sg"><h5>클럽</h5><button class="lnk" id="bagbtn">내 클럽 거리 <span>${MYB?"내가 넣은 거리":"기본 거리"} ›</span></button></div><p class="note" style="text-align:center">버전 12월 9일 5차</p>`}
+ <div class="sg"><h5>클럽</h5><button class="lnk" id="bagbtn">내 클럽 거리 <span>${MYB?"내가 넣은 거리":"기본 거리"} ›</span></button></div><p class="note" style="text-align:center">버전 12월 9일 6차</p>`}
 let pend={d:270,s:10};
 function drawEd(){const order=[7,0,1,6,-1,2,5,4,3];$("comp").innerHTML=order.map(k=>k<0?`<div class="mid">바람이<br>오는 쪽</div>`:`<button class="${pend.d==k*45?"on":""}" data-d="${k*45}">${DIRS[k]}</button>`).join("");
  $("spd").innerHTML=[0,5,10,15,20,30,40].map(v=>`<button class="${pend.s==v?"on":""}" data-s="${v}">${v}${v?"":" 무풍"}</button>`).join("")+`<div class="note" style="width:100%;text-align:center">km/h · 깃발이 살짝 흔들림 ≈10 · 쭉 펴짐 ≈20 · 펄럭이며 소리 ≈30+</div>`}
