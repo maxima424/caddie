@@ -30,25 +30,23 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 </head>
 <body>
 <style>
-.top{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(3vw,12px) 8px}
-.crs{display:flex;gap:8px}
-.crs button{flex:1;min-height:48px;border:2px solid #ffffff55;background:transparent;border-radius:12px;font-weight:700;font-size:16px;line-height:1.2;padding:4px}
-.crs button.on{background:#fff;color:#0f3d22;border-color:#fff}
-.crs small{display:block;font-weight:400;font-size:13px;opacity:.85}
-.nums{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px;scrollbar-width:none}
-.nums button{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-weight:700;font-size:15px}
-.nums button.on{background:#fff;color:#0f3d22}
-.wx{background:var(--card);border-bottom:1px solid var(--line);padding:10px max(3vw,12px);font-size:15px}
-.wx b{font-size:16px}
-.wxrow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
-.wx .warn{color:var(--warn);font-weight:700}
-.wxbtn{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--g);background:transparent;color:var(--g);font-weight:700}
+.top{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff;padding:calc(6px + env(safe-area-inset-top)) 8px 6px}
+.hrow{display:flex;align-items:center;gap:4px}
+.hnav{flex:none;width:52px;height:52px;border:0;border-radius:14px;background:transparent;color:#fff;font-size:34px;line-height:1;font-weight:300}
+.hnav:disabled{opacity:.25}
+.ttl{flex:1;text-align:center;line-height:1.15}
+.ttl b{display:block;font-size:24px;font-weight:900;letter-spacing:-.3px}
+.ttl span{font-size:14px;opacity:.85}
+.setb{flex:none;height:40px;padding:0 12px;border:1.5px solid #ffffff55;border-radius:20px;background:transparent;color:#fff;font-size:14px;font-weight:700}
+.nums{display:flex;gap:5px;overflow-x:auto;padding:6px 4px 2px;scrollbar-width:none}
+.nums::-webkit-scrollbar{display:none}
+.nums button{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:#ffffff1a;color:#ffffffcc;font-weight:700;font-size:14px}
+.nums button.on{background:#ffd54a;color:#0f3d22}
 </style>
 <header class="top">
- <div class="crs" id="crs"></div>
+ <div class="hrow"><button class="hnav" id="prev" aria-label="이전 홀">‹</button><div class="ttl"><b id="tH"></b><span id="tS"></span></div><button class="hnav" id="next" aria-label="다음 홀">›</button><button class="setb" id="setbtn">설정</button></div>
  <div class="nums" id="nums" aria-label="홀 번호"></div>
 </header>
-<section class="wx" id="wx"></section>
 
 <style>
 .ed{display:none;position:fixed;inset:0;z-index:30;overflow-y:auto;background:var(--card);padding:0 max(4vw,14px) calc(40px + env(safe-area-inset-bottom))}
@@ -74,8 +72,22 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .edrow button{min-height:48px;padding:0 16px;border-radius:12px;border:0;font-weight:700}
 .b1{background:var(--g);color:#fff}.b2{background:var(--line)}
 </style>
+<section class="ed" id="st" aria-label="설정">
+ <div class="edtop"><button class="back" data-close="1">← 홀로 돌아가기</button><b>설정</b></div>
+ <div id="stb"></div>
+</section>
+<style>
+.sg{margin:0 0 22px}.sg h5{margin:0 0 8px;font-size:14px;color:var(--mut);font-weight:700}
+.crs2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.crs2 button{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:17px;line-height:1.25}
+.crs2 button small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.crs2 button.on{border-color:var(--g);background:var(--g);color:#fff}.crs2 button.on small{color:#ffffffcc}
+.seg.full{display:flex}.seg.full button{flex:1;min-height:50px;font-size:16px}
+.lnk{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:58px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:17px;margin-bottom:8px;text-align:left}
+.lnk span{font-weight:500;font-size:14px;color:var(--mut)}
+</style>
 <section class="ed" id="ed" aria-label="오늘 바람 직접 입력">
- <div class="edtop"><button class="back" data-close="1">← 홀로 돌아가기</button><b>바람 직접 입력</b></div>
+ <div class="edtop"><button class="back" data-close="1">← 돌아가기</button><b>바람 직접 입력</b></div>
  <h3>지금 바람 직접 입력</h3>
  <p>바람이 <b>불어오는 쪽</b>을 누르세요 (나무·깃발 보고). 입력하면 모든 홀에 바로 반영돼요.</p>
  <div class="comp" id="comp"></div>
@@ -84,7 +96,7 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 </section>
 
 <section class="ed" id="bg" aria-label="내 클럽 거리">
- <div class="edtop"><button class="back" data-close="1">← 홀로 돌아가기</button><b>내 클럽 거리</b></div>
+ <div class="edtop"><button class="back" data-close="1">← 돌아가기</button><b>내 클럽 거리</b></div>
  <h3>내 클럽 거리</h3>
  <p>아래 3개만 넣고 <b>자동 채우기</b>를 누르면 나머지는 10m씩 채워져요. 그다음 다른 클럽은 하나씩 고치면 돼요.</p>
  <div class="bg3" id="bg3"></div>
@@ -106,37 +118,36 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 <style>
 .deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
-.hole{flex:0 0 100%;scroll-snap-align:start;padding:14px max(3vw,12px) 110px}
+.hole{flex:0 0 100%;scroll-snap-align:start;padding:0 0 40px}
 .in{max-width:760px;margin:0 auto}
-.hh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.hh h2{margin:0;font-size:36px;line-height:1.05;font-weight:900}
-.hh .meta{font-size:18px;font-weight:700}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
-.pill{font-size:14px;padding:3px 10px;border-radius:99px;background:var(--rough);white-space:nowrap}
-.pill.hard{background:var(--warn);color:#fff}
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-@media(min-width:640px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
-.map{background:var(--rough);border-radius:16px;height:440px;position:relative;overflow:hidden}
+.map{position:relative;height:clamp(330px,calc(100svh - 430px),560px);background:var(--rough);overflow:hidden}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
-.mapsw{position:absolute;z-index:2;left:8px;top:8px;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:rgba(6,26,16,.78);color:#fff;font-weight:700;font-size:14px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
-.box h4{margin:0 0 4px;font-size:15px;color:var(--g)}
-.box p{margin:0;font-size:17px}
-.wind{border-color:var(--g);border-width:2px}
-.plan{background:var(--gd);color:#fff;border-radius:16px;padding:12px 14px;margin:0 0 12px}
-.plan .row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.plan .k{font-size:14px;opacity:.8;width:44px;flex:none}
-.plan .club{font-size:26px;font-weight:900;line-height:1.1}
-.plan .d{font-size:26px;font-weight:900;color:#ffd54a}
-.plan .sub{font-size:16px;margin:2px 0 6px 54px}
-.plan .row+.row{margin-top:6px;padding-top:6px;border-top:1px solid #ffffff22}
-.wind .ln{display:flex;gap:8px;align-items:flex-start;margin-top:4px}
-.wind .ln b{flex:none;width:46px}
-.adv{font-weight:700}
-.hzl{display:flex;flex-wrap:wrap;gap:6px}
-.hz{font-size:14px;padding:3px 9px;border-radius:8px;white-space:nowrap}
+.wchip{position:absolute;z-index:2;left:8px;top:8px;display:flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border-radius:14px;background:rgba(8,24,15,.82);color:#fff;backdrop-filter:blur(4px)}
+.wchip svg{position:static;width:36px;height:36px;flex:none}
+.wchip b{display:block;font-size:16px;line-height:1.15}.wchip small{font-size:12.5px;opacity:.85}
+.wchip.gust small{color:#ffb38a;opacity:1}
+.mtags{position:absolute;z-index:2;right:8px;top:8px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.mtag{padding:4px 10px;border-radius:12px;background:rgba(8,24,15,.82);color:#fff;font-size:13.5px;font-weight:700}
+.mtag.hard{background:#c2410c}
+.sheet{position:relative;margin-top:-18px;border-radius:20px 20px 0 0;background:var(--card);padding:16px max(4vw,16px) 0;box-shadow:0 -6px 20px #0002}
+.plan .row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:10px 0 2px;border-top:1px solid var(--line)}
+.plan .row:first-child{border-top:0;padding-top:2px}
+.plan .k{font-size:13.5px;color:var(--mut);font-weight:700}
+.plan .club{font-size:23px;font-weight:900;line-height:1.15;letter-spacing:-.3px}
+.plan .d{font-size:23px;font-weight:900;color:var(--g);white-space:nowrap}
+.plan .sub{margin:0 0 6px 60px;font-size:15px;color:var(--mut);line-height:1.35}
+.plan .wl{margin:2px 0 8px 60px;font-size:14.5px;font-weight:700;color:var(--warn);line-height:1.35}
+.plan .wadv{grid-column:2/4;font-size:14.5px;font-weight:700;color:var(--warn);margin-top:2px}
+.gline{display:flex;gap:14px;flex-wrap:wrap;font-size:14.5px;color:var(--mut);padding:10px 0 4px}
+.gline b{color:var(--ink)}
+.dt{border-top:8px solid var(--bg);margin:14px calc(-1*max(4vw,16px)) 0;padding:6px max(4vw,16px) 0}
+.dt h4{margin:14px 0 4px;font-size:14px;color:var(--g);font-weight:800}
+.dt p{margin:0;font-size:16.5px;line-height:1.5}
+.hzl{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.hz{font-size:14px;padding:4px 10px;border-radius:10px;white-space:nowrap;font-weight:700}
 .hz.B{background:var(--sand);color:#3b2f10}.hz.W{background:var(--wat);color:#fff}
 .note{font-size:13px;color:var(--mut);margin-top:6px}
+.nxt{display:block;width:100%;min-height:56px;margin:22px 0 0;border:0;border-radius:16px;background:var(--g);color:#fff;font-size:18px;font-weight:800}
 </style>
 <main class="deck" id="deck" aria-live="polite"></main>
 
@@ -144,9 +155,8 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .foot{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
 .foot button{flex:1;height:60px;border-radius:16px;border:0;font-size:19px;font-weight:900}
 .prev{background:var(--line)}.next{background:var(--g);color:#fff}
-.about{max-width:760px;margin:0 auto;padding:0 max(3vw,12px) 120px;font-size:14px;color:var(--mut)}
+.about{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:13px;color:var(--mut);background:var(--card)}
 </style>
-<nav class="foot"><button class="prev" id="prev">◀ 이전 홀</button><button class="next" id="next">다음 홀 ▶</button></nav>
 <section class="about" id="about"></section>
 
 <script>
@@ -196,6 +206,7 @@ async function live(){let ch=false;for(const c of ["MC","JP"]){try{const [la,lo]
 function fmtT(m){return Math.floor(m/60)+":"+String(Math.round(m%60)).padStart(2,"0")}
 const club=c=>c>=0?Math.round(c*2)/2:Math.round(c*2)/2;
 function rel(w,head){const r=((w.d-head)%360+360)%360*Math.PI/180;return {hd:Math.cos(r)*w.s,cr:Math.sin(r)*w.s}}
+function shotShort(w,head,dist){const {hd,cr}=rel(w,head);if(w.s<6)return "";const o=[];if(hd>4)o.push(hd>=15?"한 클럽 더":"반 클럽 더");else if(hd<-4)o.push(-hd>=15?"한 클럽 덜":"반 클럽 덜");if(Math.abs(cr)>4)o.push(`${cr>0?"오른쪽":"왼쪽"} ${Math.max(2,Math.round(dist*Math.abs(cr)*.004))}m 보고`);return o.join(" · ")}
 function shotAdv(w,head,dist){const {hd,cr}=rel(w,head);const out=[];
  if(w.s<6)return "바람 거의 없음 — 평소대로";
  if(hd>4){out.push(`맞바람 ${Math.round(hd)}km/h → ${club(hd/10)>=1?club(hd/10)+" 클럽 더":"반 클럽 더"}`)}
@@ -210,23 +221,24 @@ function elTxt(e){return Math.abs(e)<8?"":e>0?`오르막 약 ${e}m`:`내리막 �
 function arrow(cx,cy,ang,len,col){const a=ang*Math.PI/180,dx=Math.sin(a),dy=-Math.cos(a);const x1=cx-dx*len/2,y1=cy-dy*len/2,x2=cx+dx*len/2,y2=cy+dy*len/2;const px=-dy,py=dx;
  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="5" stroke-linecap="round"/><path d="M${x2+dx*6} ${y2+dy*6} L${x2-dx*10+px*9} ${y2-dy*10+py*9} L${x2-dx*10-px*9} ${y2-dy*10-py*9}Z" fill="${col}"/>`}
 const SH={"MC":[["0 0 0 384",["G6 368 10 374 8 386 -1 396 -10 397 -15 391 -13 383 -3 369 0 367 6 368","B-7 365 -9 376 -14 378 -14 367 -7 365","F-8 150 16 156 29 163 37 175 18 385 11 398 0 404 -9 404 -18 396 -17 385 -6 369 -12 358 -27 349 -28 343 -22 332 -6 321 -2 303 -5 291 -24 286 -33 277 -44 255 -51 226 -49 214 -26 160 -20 154 -8 150","W111 1 118 16 120 30 126 32 122 35 105 15 106 5 111 1"]],["0 0 0 130",["W27 168 19 173 -3 169 -16 161 -38 134 -53 128 -52 120 -47 117 -37 119 -22 144 6 162 29 161 27 168","G8 143 4 142 -2 135 -11 129 -13 124 -9 115 -1 116 14 129 15 137 8 143","B10 120 1 113 2 108 11 117 10 120","B24 149 21 145 14 145 18 141 20 128 24 130 24 149","F5 149 -18 128 -21 112 -22 94 -11 77 -6 76 6 85 18 114 17 139 11 147 5 149"]],["0 0 0 444",["W-54 43 -63 42 -78 25 -83 10 -83 -25 -91 -39 -89 -43 -80 -44 -75 -40 -73 -35 -77 -7 -67 25 -48 39 -54 43","G-2 455 -11 445 -12 439 -12 434 -5 426 0 426 8 433 15 445 15 450 10 458 2 458 -2 455","B12 416 9 415 9 410 18 407 19 412 12 416","B39 399 34 397 38 384 47 376 49 384 44 390 43 398 39 399","B-21 435 -25 436 -25 432 -18 428 -16 440 -19 444 -22 441 -21 435","B14 434 10 428 21 428 21 434 27 437 19 443 18 434 14 434","B-8 464 -12 468 -16 461 -5 459 -2 467 -8 468 -8 464","B-21 218 -23 213 -35 208 -30 203 -18 206 -31 194 -27 190 -7 201 -16 213 -15 218 -21 218","B-25 419 -31 416 -30 412 -23 414 -25 419","F-9 254 -8 245 -14 221 -5 202 -20 178 -20 149 -15 134 -8 128 2 127 20 136 25 145 31 233 40 257 39 289 28 309 27 321 33 341 32 353 40 370 29 395 5 409 5 424 18 450 16 459 7 467 2 465 -13 443 -15 432 -11 425 -16 414 -33 404 -30 397 -4 387 0 377 -6 346 -3 311 -13 276 -13 263 -9 254"]],["0 0 0 305",["G5 316 -7 315 -12 311 -14 306 -9 297 4 293 17 298 19 303 17 308 9 315 5 316","B23 192 16 191 15 188 25 181 27 183 23 192","B18 201 9 203 7 197 15 194 18 201","B-42 284 -46 286 -49 283 -45 269 -36 277 -43 281 -42 284","B-38 255 -42 256 -46 252 -46 243 -36 226 -32 229 -34 236 -38 238 -35 249 -38 255","B-18 170 -26 168 -18 161 -16 153 -10 152 -10 162 -14 166 -18 165 -18 170","F7 288 21 293 24 300 21 309 6 321 -5 321 -13 317 -18 308 -12 286 -16 280 -32 274 -60 255 -61 229 -49 177 -43 174 -17 178 -9 174 -1 158 -2 145 8 137 21 145 25 156 22 177 6 193 4 204 13 245 10 257 -3 270 -5 277 0 287 7 288","W-73 54 -58 55 45 85 75 86 100 81 114 45 108 42 108 60 101 76 94 83 75 84 46 84 12 70 -61 50 -73 54"]],["0 0 51 250 0 464",["G14 467 8 472 -6 472 -12 468 -15 460 -15 454 -11 448 -5 445 3 444 8 446 13 450 16 456 14 467","B-9 481 -17 483 -18 480 -14 477 -24 471 -15 469 -7 476 -9 481","F17 469 12 475 3 477 -21 466 -28 458 -28 441 -13 377 5 339 7 328 25 313 26 304 18 296 16 284 18 268 22 263 31 261 33 253 19 202 18 182 21 175 27 173 34 176 31 193 45 193 53 196 58 203 59 227 66 239 71 272 60 313 30 366 20 421 17 469","W-140 124 -140 110 -140 107 -119 110 -104 117 -106 121 -122 123 -139 134 -140 124"]],["0 0 0 166",["G-10 140 -5 140 4 150 9 162 9 174 4 178 -1 178 -5 175 -8 161 -16 155 -16 149 -10 140","F-24 78 -21 65 -7 130 -16 147 -22 149 -25 148 -26 133 -30 125 -35 69 -29 78 -24 78","B-1 138 8 152 10 150 4 132 -2 131 -4 138 -1 138","B-14 160 -8 165 -8 169 -16 166 -14 160"]],["0 0 -15 276 -4 341 0 366",["F-6 154 3 160 15 236 9 274 9 305 24 333 26 344 25 352 15 357 11 351 -6 347 -17 360 -21 356 -23 336 -19 319 -25 281 -34 275 -34 264 -29 252 -39 201 -31 162 -23 156 -6 154","W140 211 140 248 140 268 140 271 138 266 96 243 83 229 71 194 78 177 96 176 140 211","G15 357 11 351 -6 347 -14 359 -22 364 -22 371 -19 377 -14 378 -7 388 2 390 6 388 7 384 5 376 12 371 15 357","W-5 405 5 408 -1 419 -12 420 -17 416 -18 424 -24 428 -31 424 -32 420 -24 412 -17 412 -15 405 -5 405","B-8 340 -4 341 -4 345 -10 349 -10 357 -18 360 -19 353 -14 349 -14 343 -8 340","B-27 228 -21 237 -20 241 -23 243 -32 240 -32 229 -27 228","B-21 265 -17 274 -26 277 -28 268 -21 265","B16 368 19 376 9 382 8 377 16 368"]],["0 0 48 207 38 277 0 347",["F20 348 15 357 -6 368 -21 357 -27 340 -20 319 0 297 5 286 3 272 6 262 4 238 7 216 3 159 12 130 19 123 27 123 40 134 55 164 65 198 64 214 56 240 65 257 45 299 34 308 20 348","F40 82 34 83 33 75 38 75 40 82","F36 106 36 114 43 113 42 106 36 106","W33 13 30 22 19 15 19 4 23 0 15 -2 13 -8 18 -15 28 -7 27 1 34 4 31 10 33 13","B28 207 21 210 20 205 24 199 15 195 16 188 26 190 28 207","B66 235 67 239 61 239 61 228 64 226 69 230 66 235","B45 257 45 260 40 259 38 250 44 250 45 257","G10 348 5 356 0 360 -6 361 -13 358 -16 353 -15 346 -10 337 -4 332 4 329 10 332 12 337 13 341 10 348"]],["0 0 4 150 49 242 49 317 0 363",["F-64 123 -79 203 -78 232 -72 244 -60 253 -44 253 -34 240 -23 205 -10 193 -3 191 5 212 27 251 28 299 23 318 -1 346 -19 348 -32 354 -34 370 -31 378 11 390 55 359 72 342 74 327 70 285 75 257 75 219 54 182 32 153 43 147 46 136 33 123 21 100 13 43 -7 10 -18 4 -26 3 -43 8 -57 29 -61 53 -55 90 -64 123","W-38 250 -23 204 -8 190 -3 191 5 212 27 251 25 273 28 299 23 318 -1 346 -19 348 -29 333 -38 250","G-18 369 -14 361 -3 356 2 347 16 350 19 354 19 364 15 369 1 371 -8 379 -15 377 -18 369","B2 377 5 373 11 373 6 380 2 377","B23 362 23 354 35 347 36 352 28 364 23 362","B-27 363 -27 358 -17 355 -16 361 -21 362 -23 372 -29 369 -27 363","B62 231 67 224 74 225 75 230 66 237 62 231"]],["0 0 22 84 17 143 -2 241 0 306",["W-13 93 -23 140 -37 156 -42 156 -52 135 -77 99 -83 51 -80 32 -73 26 -59 1 -41 -2 -30 11 -13 93","G7 295 6 303 9 310 10 319 5 325 -3 323 -8 315 -7 292 -4 287 2 287 5 289 7 295","B-6 284 -13 288 -13 294 -20 294 -15 282 -6 284","B-2 266 -9 272 -16 268 -6 261 -2 266"]],["0 0 -21 141 -24 162 -33 346 0 493",["G7 512 1 513 -3 511 -14 492 -11 481 -4 477 4 481 14 494 13 504 7 512","F-21 486 -40 442 -66 411 -78 384 -66 370 -68 363 -62 357 -55 339 -61 330 -62 321 -45 301 -39 284 -52 231 -43 187 -43 160 -37 145 -30 141 -17 142 -3 160 -6 247 -18 275 -18 296 -12 336 13 418 17 464 33 506 15 521 8 520 0 527 -4 518 -3 511 1 513 10 509 14 494 4 481 -4 477 -11 481 -14 492 -21 486","W38 182 30 191 19 190 16 180 19 172 12 145 15 137 28 134 41 140 56 156 58 164 70 178 68 186 54 173 45 174 38 182","B20 496 13 486 14 482 23 489 20 496","B-7 439 -11 439 -12 429 -7 432 -7 439","B-10 274 -12 277 -15 275 -13 265 -2 255 2 259 -1 267 -5 266 -10 274","B2 244 -5 242 -3 232 1 230 6 234 2 238 2 244","B-9 412 -11 414 -13 409 -7 403 -4 407 -9 412"]],["0 0 0 179",["G1 161 9 167 10 186 3 192 -6 195 -10 188 -10 173 -5 162 1 161","B15 57 27 61 28 65 25 67 17 64 15 57","B-19 169 -17 166 -12 167 -15 181 -18 179 -19 169","B0 197 7 201 11 197 7 193 0 197","F-9 152 -15 187 -12 197 -4 199 12 190 13 186 14 166 9 137 4 133 -5 136 -9 152"]],["0 0 42 162 0 255",["F14 278 -2 286 -23 281 -32 255 -27 239 -21 234 -11 210 11 181 9 169 17 163 8 141 24 134 61 136 69 150 69 165 59 189 57 201 60 218 56 230 41 242 38 254 14 278","G0 245 3 241 14 240 18 244 18 257 -2 270 -7 271 -11 269 -17 259 -15 253 -10 247 0 245","B-6 245 -14 252 -16 250 -15 242 -6 240 -4 236 1 242 -6 245","B16 231 12 232 11 227 19 222 22 227 16 231"]],["0 0 0 390",["F-16 189 6 184 18 193 28 229 39 246 40 257 39 267 26 288 23 315 4 346 5 361 34 382 35 399 31 410 19 419 2 425 -6 417 -17 416 -26 410 -36 400 -43 386 -39 371 -31 360 -37 344 -37 333 -22 303 -27 297 -25 291 -21 290 -24 274 -20 244 -22 207 -16 189","B1 264 0 257 7 257 13 271 6 273 6 267 1 264","B3 376 3 371 6 370 18 376 19 380 17 383 9 378 3 379 3 376","B20 391 19 388 26 386 26 403 20 400 23 395 20 391","B-9 397 3 404 0 408 -9 408 -9 397","G-13 378 -8 371 -4 370 3 379 15 385 21 392 12 407 6 406 0 398 -11 391 -14 384 -13 378","B-21 290 -25 291 -27 297 -23 300 -18 296 -21 290","B13 64 12 59 23 63 20 72 11 69 13 64"]],["0 0 -63 231 0 539",["G-7 524 -4 517 4 516 7 520 11 536 17 543 16 551 12 554 -6 550 -9 538 -7 524","B-49 451 -44 454 -46 457 -51 455 -49 451","B2 464 10 462 12 466 4 471 2 464","B19 520 22 514 29 517 24 519 22 526 18 524 19 520","B2 437 8 429 14 431 9 437 12 440 8 446 3 445 2 437","B15 505 20 506 23 499 26 502 18 518 15 513 12 515 9 512 15 505","F-85 430 -75 408 -59 404 -30 428 -23 438 -19 466 -22 471 -33 472 -47 450 -63 459 -70 459 -79 453 -84 444 -87 438 -85 430","F-48 125 -40 124 -29 130 -26 138 -30 175 -36 190 -35 213 -26 246 -14 337 -19 362 -25 370 -35 373 -53 371 -62 365 -75 332 -83 325 -98 320 -104 307 -94 274 -92 232 -83 200 -58 133 -48 125","F13 446 16 438 11 409 15 399 22 396 36 406 47 439 39 455 34 482 13 500 6 511 20 548 10 561 0 563 -12 547 -15 536 -14 509 -1 480 15 469 15 463 10 457 13 446"]],["0 0 0 156",["G-6 143 5 143 11 151 24 151 27 154 26 158 17 167 9 169 -12 164 -14 152 -6 143","B20 14 27 14 29 18 20 25 17 24 20 14","B10 140 18 142 18 147 12 147 10 140","B1 134 7 131 10 133 3 138 1 134","W130 142 53 133 9 123 -21 125 -45 132 -53 153 -55 170 -49 172 -51 155 -41 132 -20 127 9 124 44 135 118 147 130 142","F-23 137 -1 139 15 149 28 148 32 153 28 172 17 177 0 170 -18 174 -24 171 -32 152 -30 144 -23 137"]],["0 0 -25 196 0 346",["G-10 342 -2 328 1 326 6 327 10 330 14 338 13 352 9 355 -10 355 -13 352 -10 342","B12 358 20 360 17 366 13 364 12 358","B-25 249 -22 248 -20 254 -22 262 -25 261 -22 256 -25 249","B-51 284 -45 284 -38 294 -39 298 -50 293 -53 289 -51 284","F-8 287 9 290 15 298 20 340 17 354 7 360 -8 363 -13 362 -17 356 -8 326 -13 295 -8 287","F-23 142 -10 137 3 144 9 165 8 177 -23 237 -27 282 -31 288 -37 288 -55 276 -58 222 -51 195 -23 142"]],["0 0 0 520",["G-10 512 1 504 10 506 14 521 13 529 9 534 3 536 -4 535 -9 532 -14 522 -10 512","G-82 341 -75 345 -73 355 -63 365 -62 370 -68 375 -72 375 -88 360 -90 349 -87 344 -82 341","F-74 226 -60 212 -53 211 -45 217 -43 225 -47 247 -65 265 -74 285 -62 323 -71 348 -59 366 -60 372 -71 378 -96 354 -98 342 -92 317 -107 266 -96 246 -74 226","W69 -5 90 -7 99 -14 101 -22 110 -20 105 -18 99 -2 93 2 67 1 64 -3 69 -5","B-27 80 -24 78 -19 81 -22 88 -26 86 -27 80","W65 131 79 121 92 117 94 111 97 114 92 124 80 134 75 136 66 134 65 131","B11 499 16 499 19 505 17 507 9 501 11 499","B6 347 13 343 17 346 9 355 5 354 6 347","B-10 278 -4 277 5 288 -4 290 -10 278","B28 252 38 250 40 258 31 263 27 260 28 252","B-29 457 -25 456 -19 465 -21 467 -29 462 -29 457","B-32 389 -29 384 -21 390 -24 399 -26 391 -30 394 -32 389","B-30 411 -18 418 -23 426 -25 419 -31 418 -30 411","F8 502 14 508 17 526 14 533 2 539 -12 533 -16 521 -8 506 8 502","F-2 202 2 169 9 162 19 159 30 163 35 174 36 208 41 234 40 243 28 249 25 259 36 278 39 293 22 332 3 349 7 388 5 444 -8 479 -15 484 -22 482 -24 477 -17 463 -26 447 -24 434 -17 420 -23 406 -19 393 -32 374 -36 356 -27 332 6 287 5 281 -4 274 -5 225 -2 202"]]],"JP":[["0 0 36 255 0 336",["G9 327 8 338 -3 342 -16 343 -24 334 -21 325 -10 322 -2 314 6 317 9 327","F5 288 0 299 0 312 -27 329 -28 336 -23 344 -11 347 9 342 23 322 27 297 44 267 52 232 51 183 43 142 32 137 24 138 19 143 21 185 13 219 22 262 5 288","B53 277 57 283 55 295 51 294 51 282 48 285 49 291 45 291 43 285 46 278 53 277","B-2 307 -2 312 -7 310 -9 317 -15 320 -16 316 -22 317 -25 314 -22 311 -14 312 -18 305 -12 302 -11 306 -2 307"]],["0 0 -30 238 0 366",["G-11 385 -16 384 -22 377 -17 359 -14 357 8 361 11 366 10 373 1 375 -11 385","F-2 322 2 329 0 339 -16 351 -29 349 -36 331 -32 288 -34 264 -47 208 -41 187 -31 179 -18 179 -8 193 -7 218 -17 250 -2 322","F-17 386 -25 378 -17 358 4 359 9 347 15 348 18 367 16 373 -1 378 -11 390 -17 386","B1 357 -3 353 -7 356 -12 350 -7 343 2 344 -2 346 4 352 1 357","B-27 370 -31 367 -31 372 -27 373 -29 376 -34 373 -35 358 -25 354 -22 360 -25 359 -23 365 -29 365 -27 370"]],["0 0 0 169",["F-4 186 -12 185 -18 178 -9 157 17 146 23 127 19 122 3 133 -6 128 -6 121 19 114 38 113 57 118 61 123 60 129 55 135 45 138 39 152 31 157 26 181 8 181 -4 186","B1 148 -3 150 0 146 -2 144 -5 150 -7 146 -3 132 4 135 1 138 1 148","B9 146 5 145 8 141 7 134 21 123 20 135 13 138 16 138 16 143 9 146","G17 171 19 153 16 150 -6 158 -15 179 -11 184 0 184 17 171","B-9 194 -18 199 -18 202 -23 199 -23 203 -25 182 -23 180 -12 189 -1 189 1 192 13 186 11 198 9 200 6 197 4 203 0 198 -10 211 -10 202 -6 203 0 194 -6 199 -9 194"]],["0 0 26 212 0 343",["G0 351 -12 355 -16 353 -20 343 -17 334 -9 332 8 338 9 342 7 347 0 351","B25 268 18 272 13 268 26 256 29 261 25 262 25 268","B2 208 -4 212 1 219 -4 226 0 232 -2 239 -6 243 -12 243 -15 239 -10 238 -8 198 -3 195 -5 187 -1 185 3 192 3 197 -1 199 2 208","B-11 264 -16 267 -24 264 -17 258 -15 246 -7 251 -8 256 -12 257 -9 262 -11 264","F32 184 31 147 26 141 20 140 10 161 1 215 1 234 -6 247 -10 283 -8 298 2 303 11 314 11 329 3 335 -8 331 -12 323 -18 324 -25 336 -26 347 -20 357 -13 361 12 353 23 321 41 240 32 184","B8 323 8 329 3 332 -7 328 -4 322 -7 319 -7 304 2 305 1 309 9 314 9 319 4 320 8 323","B-2 385 0 393 -3 394 -5 388 -6 391 -4 403 -9 396 -9 406 -12 407 -17 396 -18 383 -15 381 -18 381 -18 375 -2 372 -3 376 4 378 -2 385"]],["0 0 -117 175 -73 350 0 386",["G12 386 7 397 4 399 -3 399 -15 389 -18 382 -18 374 -10 370 -1 375 9 377 12 381 12 386","B-30 339 -35 338 -33 341 -39 342 -44 334 -44 340 -48 343 -52 333 -43 328 -32 329 -30 339","F-92 182 -92 115 -97 106 -111 100 -128 117 -140 174 -136 203 -135 243 -113 287 -105 317 -79 348 -64 357 -50 371 -23 383 -6 399 7 400 18 382 14 371 -6 363 -24 350 -53 345 -67 324 -87 310 -97 289 -101 269 -121 246 -122 241 -115 231 -112 217 -92 182"]],["0 0 -26 184 0 316",["G-2 329 -11 327 -13 322 3 299 8 298 15 312 15 319 11 324 -2 329","B-6 303 -6 294 0 295 -1 303 -6 303","B17 307 15 297 19 293 22 294 20 298 23 301 17 307","B14 269 10 261 15 258 19 260 21 267 14 269","B17 256 13 254 16 243 20 245 21 254 17 256","B4 242 -5 237 -3 222 0 220 9 236 5 236 7 239 4 242","B-15 313 -16 304 -11 303 -8 311 -12 315 -15 313","B-16 294 -12 297 -16 300 -22 295 -18 288 -16 294","B-24 304 -19 313 -24 304","B-20 315 -16 315 -13 321 -15 323 -20 315","F-35 195 -31 162 -22 157 -10 161 0 181 -6 238 11 248 13 256 9 263 18 287 13 302 17 308 28 312 30 321 27 326 -4 330 -13 326 -13 320 2 297 -27 260 -25 235 -35 195"]],["0 0 0 136",["G8 143 -8 142 -14 139 -15 132 -12 127 -4 121 7 122 12 130 11 139 8 143","F-7 143 -19 134 -15 119 -7 110 -3 99 -8 81 -7 75 -2 72 5 74 7 81 1 110 13 121 14 128 10 142 -7 143","B14 107 9 110 3 106 12 101 14 107","B-9 108 -13 111 -18 109 -13 106 -13 101 -17 102 -15 95 -12 96 -13 92 -5 95 -9 108"]],["0 0 -4 245 25 410 0 481",["G-15 496 -21 490 -20 481 -9 479 8 463 16 466 16 475 8 488 -6 497 -15 496","B28 386 23 378 27 373 32 373 36 383 33 387 28 386","B24 389 17 375 10 381 10 387 16 387 15 392 20 389 23 392 24 389","B-11 424 -4 393 -1 393 -3 408 6 401 16 413 11 417 9 412 7 415 5 413 6 419 2 421 -3 415 -7 425 -11 424","F-12 189 -14 155 -10 147 0 143 5 148 7 175 26 226 26 249 45 271 38 284 31 284 0 267 -7 247 -12 189","F6 502 -13 501 -21 493 -24 483 -4 457 -6 446 -1 434 17 415 15 408 7 401 2 404 0 401 2 383 14 353 27 341 38 338 45 341 49 348 44 370 46 401 40 414 39 431 29 470 6 502"]],["0 0 11 156 18 242 0 361",["G-11 339 -6 340 -1 344 6 357 8 367 3 373 -3 374 -15 365 -13 353 -14 344 -11 339","B8 350 11 340 15 342 14 353 10 355 8 350","B-2 340 0 335 4 336 3 332 7 333 12 327 11 335 4 345 1 342 4 339 -2 340","F-1 314 8 281 7 273 -4 255 -1 226 7 192 18 112 26 108 32 113 30 139 34 171 33 232 25 288 14 303 9 321 -5 336 8 361 6 374 -2 377 -19 369 -24 360 -22 350 -15 343 -1 314"]],["0 0 17 251 0 325",["G13 329 -10 335 -15 333 -19 322 -4 311 1 305 8 304 12 308 11 317 14 326 13 329","B3 251 0 249 -3 252 -6 247 0 244 -5 236 -3 223 -12 220 -16 224 -15 215 -7 219 -4 217 -1 236 6 243 3 251","B-11 313 -18 317 -20 315 -16 314 -17 310 -25 318 -27 313 -21 311 -20 306 -15 306 -20 300 -15 299 -12 303 -5 301 -3 304 -7 309 -10 306 -9 311 -13 307 -11 313","F-8 212 -14 201 -10 177 -5 172 8 172 19 184 28 209 29 246 15 288 18 298 14 305 20 313 16 335 13 339 -5 343 -17 337 -24 319 -13 316 -3 308 7 283 4 260 6 243 1 235 -1 219 -8 212"]],["0 0 0 195",["B19 187 11 189 7 186 6 179 13 179 13 183 17 179 19 187","B-20 180 -25 185 -30 182 -28 174 -34 176 -35 172 -28 169 -29 165 -21 167 -21 170 -24 169 -20 180","G3 183 14 194 11 205 7 208 -5 206 -23 189 -17 178 -13 176 -2 179 3 183","B3 172 5 174 2 178 -8 172 -5 168 -9 163 -6 159 -2 161 -6 153 -1 143 2 147 -3 154 2 159 3 172","F-26 124 -14 115 -9 117 -6 142 -12 160 -9 175 16 194 16 209 3 219 -15 217 -23 207 -25 192 -18 174 -31 132 -26 124"]],["0 0 -52 270 0 368",["B-57 221 -51 221 -48 214 -44 231 -47 235 -51 230 -52 236 -56 234 -54 228 -57 227 -57 221","W-36 356 -42 366 -38 371 -39 385 -43 382 -47 369 -40 356 -36 356","B-5 339 -9 341 -13 336 -11 342 -15 344 -17 331 -8 328 -5 339","B1 351 -3 358 2 356 1 351","B-5 339 1 351 -7 360 -10 357 -8 353 -13 354 -17 346 -11 342 -13 346 -9 348 -9 341 -5 339","G-15 378 -21 370 -22 361 -18 358 -8 362 2 359 7 363 10 377 16 389 11 393 -8 394 -15 378","F-13 360 7 360 17 389 12 400 2 398 -5 405 -13 407 -23 397 -28 359 -46 325 -64 271 -84 233 -79 219 -77 197 -60 169 -54 166 -48 169 -46 186 -33 207 -32 214 -42 241 -36 278 -39 300 -22 328 -13 360"]],["0 0 0 178",["G-8 179 -8 167 1 161 7 162 12 165 15 171 26 181 26 189 20 194 15 195 10 192 -2 194 -9 190 -10 183 -8 179","F-37 136 -33 129 -12 148 16 154 35 175 34 185 28 193 21 198 12 195 1 199 -6 196 -15 185 -37 136"]],["0 0 -33 245 -53 410 0 475",["W80 363 89 367 94 376 90 387 66 408 45 410 38 406 31 395 32 387 53 371 80 363","G10 468 14 471 18 478 17 483 11 487 -5 485 -18 486 -23 479 -22 474 -9 467 0 469 10 468","F7 448 22 476 13 495 -1 487 -20 491 -28 486 -45 468 -39 448 -45 439 -52 440 -56 447 -73 459 -79 455 -87 436 -81 379 -77 364 -59 330 -57 274 -48 258 -49 241 -53 240 -60 245 -63 243 -60 228 -47 203 -53 160 -49 154 -33 160 -18 160 -17 177 -26 182 -26 186 -22 189 -13 187 -9 202 -16 208 -15 218 -4 224 0 232 -4 249 -13 249 -15 260 -10 274 -19 324 -12 350 -13 357 -26 364 -22 384 -39 384 -43 390 -41 394 -28 400 -34 417 -32 434 -29 440 -23 441 -28 461 -24 472 -12 467 7 466 4 452 7 448","B5 242 7 247 1 255 -2 246 1 241 5 242","B-10 252 -2 259 -6 264 -14 261 -11 258 -13 252 -10 252","B2 451 1 455 6 461 -3 466 -5 452 2 451","B-8 204 -3 207 -8 210 -5 215 -10 219 -14 216 -11 211 -15 208 -8 204","B-21 455 -22 461 -14 463 -20 470 -27 463 -25 456 -21 455","W6 53 11 53 9 59 1 60 0 75 -9 69 -10 60 -3 53 6 53","B-68 465 -62 475 -68 478 -69 472 -75 476 -77 471 -68 465","B-36 386 -30 386 -25 390 -26 393 -32 394 -33 390 -40 393 -39 385 -36 386","B-45 441 -40 448 -41 451 -45 450 -42 453 -47 458 -51 454 -51 447 -55 446 -53 442 -45 441","B-19 363 -8 369 -9 372 -13 371 -12 377 -17 375 -20 378 -25 366 -23 362 -19 363","B-51 241 -50 258 -55 258 -55 253 -67 253 -51 241","F-12 467 -14 461 -25 454 -23 441 -3 441 7 448 4 452 1 449 -5 451 -6 466 -12 467","F-73 459 -45 468 -44 459 -53 455 -56 447 -73 459","F-9 202 -2 195 -3 176 -10 164 -18 160 -17 177 -10 176 -6 179 -13 187 -9 202"]],["0 0 0 353",["G14 350 13 357 6 361 1 359 -13 363 -16 360 -13 338 -10 336 -5 335 13 347 14 350","F19 348 18 358 11 364 -14 368 -20 361 -15 341 -25 335 -25 331 -19 327 -4 331 19 348","F49 219 53 206 44 193 25 185 10 188 4 192 -4 218 -18 236 -18 251 -25 263 -20 277 -20 312 -12 315 3 309 15 328 27 337 31 330 21 307 12 300 9 293 14 279 10 266 4 263 4 259 24 227 34 226 44 231 49 219","B2 312 4 315 0 322 -6 322 -8 314 2 312","B22 337 19 337 19 342 10 340 16 332 22 337","B12 325 5 334 0 332 2 326 6 326 6 321 12 325","B30 250 28 254 20 253 17 240 24 240 25 246 30 250","B39 236 31 242 24 231 30 227 39 236","B20 262 17 264 11 259 7 263 10 250 14 250 20 262","B-19 349 -18 355 -26 355 -25 350 -31 348 -27 345 -27 340 -22 339 -16 343 -20 346 -19 349","F44 231 44 239 36 255 14 279 10 266 17 268 31 256 41 237 38 230 44 231"]],["0 0 -52 256 0 412",["G-7 410 -10 395 -8 388 -1 386 13 388 14 413 12 420 -1 420 -6 415 -7 410","F25 369 13 396 16 405 15 422 1 424 -11 420 -17 411 -19 393 -5 374 -5 351 -19 318 -44 293 -57 290 -65 283 -58 234 -60 201 -44 166 -47 150 -37 137 -18 144 -29 187 -30 267 -27 272 -21 273 -6 254 -9 240 -5 216 -13 186 -12 178 0 173 5 179 7 198 4 235 8 263 -2 276 -5 286 -1 307 -3 317 2 334 25 363 25 369","B-72 286 -57 297 -58 303 -63 302 -64 297 -67 297 -66 300 -72 298 -73 296 -66 294 -74 289 -72 286","B-49 298 -42 300 -41 310 -44 304 -45 310 -51 307 -49 298","B17 391 28 393 30 402 26 403 32 406 19 416 16 413 17 406 20 407 21 404 20 398 17 401 14 398 17 391"]],["0 0 -7 299 -9 441 0 562",["G-2 575 -7 562 -5 554 2 542 6 539 12 540 16 542 18 548 18 554 14 564 16 576 15 581 10 586 4 587 0 585 -2 575","B-19 269 -18 265 -22 267 -22 260 -18 260 -18 263 -14 259 -10 261 -15 271 -19 272 -19 269","B-17 530 -13 523 -10 526 -6 523 -3 528 -11 538 -14 538 -13 531 -17 530","B3 490 9 477 18 486 14 489 18 492 14 496 10 492 10 486 6 491 3 490","B17 270 17 254 23 257 23 266 29 261 36 263 34 267 30 267 33 270 31 272 27 273 23 268 23 274 20 275 16 273 17 270","B20 254 18 250 22 246 35 248 39 244 41 247 38 251 39 259 33 257 35 253 28 250 25 250 27 259 20 254","W76 582 59 564 47 534 49 523 54 519 68 526 79 518 87 505 91 509 90 513 71 528 67 539 76 561 80 588 68 611 72 631 61 642 45 642 55 642 66 641 64 610 75 594 76 582"]],["0 0 62 289 0 407",["G30 399 33 408 31 414 27 417 -2 417 -7 412 -4 401 26 397 30 399","B2 423 -3 427 -2 434 -9 433 -7 428 -14 426 -11 421 2 423","B17 389 15 395 3 397 6 384 10 382 14 384 11 388 17 389","B19 422 17 435 12 431 7 433 10 427 8 422 19 422","B0 386 -2 396 -7 395 -7 390 -12 393 -15 389 -6 382 -2 382 0 386","B42 176 41 182 29 181 33 178 33 173 42 176","B67 242 72 252 64 255 59 242 67 242","B81 239 84 244 80 249 70 241 73 235 81 239","B26 204 23 218 19 220 17 205 23 202 26 204","B28 245 20 245 22 240 16 233 18 227 24 228 23 233 29 235 28 245","B36 208 38 212 34 213 37 219 31 218 27 225 27 211 36 208","F28 183 30 173 19 161 17 180 28 183","W48 4 65 22 77 52 75 63 69 66 55 60 44 68 36 80 32 76 33 72 36 67 53 58 56 46 48 24 44 -3 57 -29 53 -45 64 -60 81 -60 70 -60 59 -56 62 -34 60 -24 49 -8 48 4"]]]};const ORG={"MC":[[-44.949845,168.809468,-44.95328,168.808985],[-44.953497,168.808,-44.953196,168.806402],[-44.952903,168.806903,-44.949663,168.803595],[-44.949736,168.802639,-44.94891,168.798943],[-44.948571,168.799292,-44.948102,168.793438],[-44.949875,168.792821,-44.950967,168.79425],[-44.9508,168.794904,-44.954076,168.79535],[-44.95472,168.795614,-44.954599,168.79121],[-44.954443,168.790708,-44.952513,168.794433],[-44.952195,168.793761,-44.954026,168.790861],[-44.953895,168.790461,-44.950418,168.78657],[-44.950034,168.786087,-44.950412,168.788293],[-44.949106,168.789154,-44.947013,168.787816],[-44.946742,168.787385,-44.947284,168.792283],[-44.947487,168.793081,-44.947951,168.799897],[-44.948815,168.800275,-44.9491,168.802223],[-44.948695,168.802798,-44.948845,168.807185],[-44.949257,168.806342,-44.948918,168.812927]],"JP":[[-45.077514,168.739785,-45.080238,168.737941],[-45.081467,168.738476,-45.07941,168.734843],[-45.079259,168.735388,-45.078188,168.73386],[-45.078254,168.735148,-45.076775,168.731309],[-45.075856,168.729531,-45.075811,168.724617],[-45.075875,168.726057,-45.07319,168.724729],[-45.072162,168.725538,-45.072014,168.723818],[-45.071124,168.723256,-45.066813,168.723692],[-45.066219,168.725642,-45.066634,168.730198],[-45.067098,168.731188,-45.067773,168.727155],[-45.068449,168.727514,-45.06917,168.725246],[-45.070069,168.724994,-45.069165,168.729499],[-45.068765,168.730443,-45.067646,168.73207],[-45.068753,168.732079,-45.072887,168.733587],[-45.07395,168.734002,-45.075936,168.730494],[-45.076121,168.731494,-45.077654,168.736271],[-45.077616,168.737188,-45.072648,168.738499],[-45.07265,168.740107,-45.076239,168.739087]]};const LINZ="c01m86e0g5jc0yk1eae306xgv2x";const CANPH=/github\.io$/.test(location.hostname);let PHOTO=CANPH;try{if(CANPH)PHOTO=localStorage.getItem('caddie-photo')!=='0'}catch(e){}
+const BOT=34,TOPP=70;
 function tiles(c,n,cx,s,y0,W,H){const o=ORG[c][n-1],R=6371000,rd=Math.PI/180,kx=R*rd*Math.cos(o[0]*rd),ky=R*rd;const ex=(o[3]-o[1])*kx,ey=(o[2]-o[0])*ky,an=Math.atan2(ex,ey),ca=Math.cos(an),sa=Math.sin(an);
- const Xs=[(0-cx)/s,(W-cx)/s],Ys=[y0,y0+(H-12)/s];const cs=[];for(const X of Xs)for(const Y of Ys)cs.push([X*ca+Y*sa,-X*sa+Y*ca]);
+ const Xs=[(0-cx)/s,(W-cx)/s],Ys=[y0-BOT/s,y0+(H-BOT)/s];const cs=[];for(const X of Xs)for(const Y of Ys)cs.push([X*ca+Y*sa,-X*sa+Y*ca]);
  const ll=p=>[o[0]+p[1]/ky,o[1]+p[0]/kx];const L=cs.map(ll);
  for(let z=18;z>=16;z--){const m=2**z,tx=lon=>Math.floor((lon+180)/360*m),ty=lat=>{const r=lat*rd;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*m)},lon2=x=>x/m*360-180,lat2=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/m)))/rd;
   const xa=tx(Math.min(...L.map(p=>p[1]))),xb=tx(Math.max(...L.map(p=>p[1]))),ya=ty(Math.max(...L.map(p=>p[0]))),yb=ty(Math.min(...L.map(p=>p[0])));
   if((xb-xa+1)*(yb-ya+1)>30&&z>16)continue;let out="";
   for(let x=xa;x<=xb;x++)for(let y=ya;y<=yb;y++){const w=(lon2(x)-o[1])*kx,e=(lon2(x+1)-o[1])*kx,nn=(lat2(y)-o[0])*ky,ss=(lat2(y+1)-o[0])*ky;
    out+=`<image href="https://basemaps.linz.govt.nz/v1/tiles/aerial/WebMercatorQuad/${z}/${x}/${y}.webp?api=${LINZ}" x="${(w-.4).toFixed(1)}" y="${(-nn-.4).toFixed(1)}" width="${(e-w+.8).toFixed(1)}" height="${(nn-ss+.8).toFixed(1)}" transform="scale(1,-1)" preserveAspectRatio="none"/>`}
-  return `<g transform="matrix(${s*ca},${-s*sa},${-s*sa},${-s*ca},${cx},${H-12+y0*s})">${out}</g>`}return ""}
+  return `<g transform="matrix(${s*ca},${-s*sa},${-s*sa},${-s*ca},${cx},${H-BOT+y0*s})">${out}</g>`}return ""}
 
 const SP={};for(const c in SH)SP[c]=SH[c].map(([l,fs])=>{const n=l.split(" ").map(Number),line=[];for(let i=0;i<n.length;i+=2)line.push([n[i],n[i+1]]);return {line,f:fs.map(s=>{const n=s.slice(1).split(" ").map(Number),p=[];for(let i=0;i<n.length;i+=2)p.push([n[i],n[i+1]]);return [s[0],p]})}});
 function along(line,d){for(let i=0;i<line.length-1;i++){const a=line[i],b=line[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<=L){const t=d/L;return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,Math.atan2(b[0]-a[0],b[1]-a[1])]}d-=L}const a=line[line.length-2],b=line[line.length-1];return [b[0],b[1],Math.atan2(b[0]-a[0],b[1]-a[1])]}
 function draw(svg,h,w,tl){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const sp=SP[C][h.n-1];const line=sp.line;
  let L=0;for(let i=1;i<line.length;i++)L+=Math.hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1]);
  const off=Math.max(0,L-tl),T0=along(line,off),gy=line[line.length-1][1];
- const y0=T0[1]-12,y1=gy+28;const s=Math.min((H-24)/(y1-y0),W/150);const cx=W/2-((Math.min(...line.map(p=>p[0]))+Math.max(...line.map(p=>p[0])))/2)*s;
- const X=x=>cx+x*s,Y=y=>H-12-(y-y0)*s,P=p=>p.map(q=>X(q[0]).toFixed(1)+","+Y(q[1]).toFixed(1)).join(" ");
+ const y0=T0[1]-6,y1=gy+22;const s=Math.min((H-BOT-TOPP)/(y1-y0),W/150);const cx=W/2-((Math.min(...line.map(p=>p[0]))+Math.max(...line.map(p=>p[0])))/2)*s;
+ const X=x=>cx+x*s,Y=y=>H-BOT-(y-y0)*s,P=p=>p.map(q=>X(q[0]).toFixed(1)+","+Y(q[1]).toFixed(1)).join(" ");
  const ph=PHOTO&&navigator.onLine!==false;const col={F:"var(--fw)",G:"var(--g)",B:"var(--sand)",W:"var(--wat)"};let g="";
  g+=`<polyline points="${P(line)}" fill="none" stroke="var(--fw)" stroke-width="${Math.max(10,30*s)}" stroke-linejoin="round" stroke-linecap="round" opacity=".7"/>`;
  for(const k of "WFBG")for(const [t,p] of sp.f)if(t==k)g+=`<polygon points="${P(p)}" fill="${col[t]}" ${t=="W"?'opacity=".9"':""}/>`;
@@ -241,85 +253,95 @@ function draw(svg,h,w,tl){const W=svg.clientWidth,H=svg.clientHeight;if(!W)retur
   g+=`<polyline points="${P(pts)}" fill="none" stroke="#ffd54a" stroke-width="3" stroke-linejoin="round"/>`;for(const [k,Q] of [[pl[1],A],...(lp?[[lp,pts[2]]]:[])]){g+=`<circle cx="${X(Q[0])}" cy="${Y(Q[1])}" r="${Math.max(9,12*s)}" fill="#ffd54a" fill-opacity=".35" stroke="#ffd54a" stroke-width="3"/><circle cx="${X(Q[0])}" cy="${Y(Q[1])}" r="3" fill="#ffd54a"/>`}}
  const gl=line[line.length-1];g+=`<line x1="${X(gl[0])}" y1="${Y(gl[1])}" x2="${X(gl[0])}" y2="${Y(gl[1])-24}" stroke="var(--ink)" stroke-width="2" style="stroke:${ph?"#fff":"var(--ink)"}"/><path d="M${X(gl[0])} ${Y(gl[1])-24} l14 5 l-14 5z" fill="var(--warn)"/>`;
  g+=`<rect x="${X(T0[0])-9}" y="${Y(T0[1])-5}" width="18" height="10" rx="3" fill="${ph?"#fb923c":"var(--ink)"}" stroke="#fff" stroke-width="${ph?1.5:0}"/>`+(ph?`<text x="${W-8}" y="${H-6}" text-anchor="end" font-size="9.5" font-weight="700" fill="#fff" opacity=".85">Sourced from LINZ · CC BY 4.0</text>`:"")+``;
- const ang=((w.d+180-h.tee)%360+360)%360;
- g+=`<circle cx="${W-38}" cy="38" r="30" fill="var(--card)" stroke="var(--line)"/>`+(w.s>=3?arrow(W-38,38,ang,34,"var(--warn)"):`<text x="${W-38}" y="43" text-anchor="middle" font-size="13" fill="var(--mut)">무풍</text>`)+`<text x="${W-38}" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${Math.round(w.s)}km/h</text>`;
+
  svg.innerHTML=g}
 function planHtml(h,i,tl,w){const p=PLAN[C][i];if(h.par!=3&&T=="wl"){const W=wPlan(h,tl),lab=["티샷","세컨","3번째","4번째","5번째"];return `<div class="plan">`+W.shots.map((s,k)=>`<div class="row"><span class="k">${lab[k]}</span><span class="club">${s[0]}</span><span class="d">${s[1]}m</span></div>`+(s[2]||k==0?`<div class="sub">${k==0?"가운데 겨냥":""}${s[2]?(k==0?" · ":"")+s[2]:""}</div>`:"")).join("")+`<div class="row"><span class="k">${lab[W.shots.length]}</span><span class="club">${clubFor(W.leave)||"그린까지"}</span><span class="d">${clubFor(W.leave)?"":"약 "}${W.leave}m</span></div></div>`}
- if(h.par!=3&&p[4]==="go"){const r=tl-p[1];return `<div class="plan"><div class="row"><span class="k">티샷</span><span class="club">${clubPick(p[1],p[0])}</span><span class="d">${p[1]}m</span></div><div class="sub">오른쪽 ${p[2]}m 겨냥 · ${p[3]}</div><div class="row"><span class="k">세컨</span><span class="club">${clubPick(r,"3번 하이브리드")}</span><span class="d">${r}m</span></div><div class="sub">2온 도전 — 내리막이라 실제로 덜 감. 그린 가운데 앞쪽 겨냥</div><div class="row"><span class="k">미스면</span><span class="club">${josaRo(clubPick(r-90,"7번 아이언"))} 끊기</span><span class="d">→ ${clubPick(90,"56도")} 90m</span></div></div>`}
+ if(h.par!=3&&p[4]==="go"){const r=tl-p[1];return `<div class="plan"><div class="row"><span class="k">티샷</span><span class="club">${clubPick(p[1],p[0])}</span><span class="d">${p[1]}m</span></div><div class="sub">오른쪽 ${p[2]}m 겨냥 · ${p[3]}</div><div class="row"><span class="k">세컨</span><span class="club">${clubPick(r,"3번 하이브리드")}</span><span class="d">${r}m</span></div><div class="sub">2온 도전 — 내리막이라 실제로 덜 감. 그린 가운데 앞쪽 겨냥</div><div class="row"><span class="k">미스면</span><span class="club">${clubPick(r-90,"7번 아이언")} 끊기</span><span class="d">→ ${clubPick(90,"56도")} 90m</span></div></div>`}
  if(h.par==3)return `<div class="plan"><div class="row"><span class="k">티샷</span><span class="club">${clubFor(plays(tl,w,h.app,h.el))||"그린 가운데"}</span><span class="d">${plays(tl,w,h.app,h.el)}m</span></div><div class="sub">그린 가운데 겨냥 · 실제 ${tl}m, 바람·높낮이 넣으면 ${plays(tl,w,h.app,h.el)}m</div></div>`;
  const lay=p[4]?Math.max(0,p[4]-(h.bk-tl)>0?p[4]-Math.max(0,h.bk-tl):p[4]):0,leave=Math.max(0,tl-p[1]-(lay?0:0)),aim=p[2]==0?"가운데":p[2]>0?`오른쪽 ${p[2]}m`:`왼쪽 ${-p[2]}m`;
  const lp=typeof p[4]=="number"?Math.max(p[1]+60,tl-(h.wh-p[4])):0;
  return `<div class="plan"><div class="row"><span class="k">티샷</span><span class="club">${clubPick(p[1],p[0])}</span><span class="d">${p[1]}m</span></div><div class="sub">${aim} 겨냥 · ${p[3]}</div>`+(lp?`<div class="row"><span class="k">세컨</span><span class="club">${clubFor(lp-p[1])||"끊어가기"}</span><span class="d">${lp-p[1]}m</span></div><div class="sub">그린까지 ${tl-lp}m 남기기</div>`:"")+`<div class="row"><span class="k">${lp?"3번째":"세컨"}</span><span class="club">${clubFor(lp?tl-lp:leave)||"그린까지"}</span><span class="d">${clubFor(lp?tl-lp:leave)?"":"약 "}${lp?tl-lp:leave}m</span></div></div>`}
-function card(h,i){const tl=h[tee()],w=windFor(h.n),tips=TIPS[C][i],e=elTxt(h.el),front=h.G?tl-h.G[1]:null,back=h.G?tl-h.G[0]:null;
+function wArrow(w,head){const ang=((w.d+180-head)%360+360)%360;return `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#ffffff1a"/>${w.s>=3?arrow(20,20,ang,22,"#ffb84d"):""}</svg>`}
+function card(h,i){const tl=h[tee()],w=windFor(h.n),tips=TIPS[C][i],e=elTxt(h.el),front=h.G?tl-h.G[1]:null,back=h.G?tl-h.G[0]:null,si=T=="wl"?h.wsi:h.si;
  const hz=h.hz.map(z=>({t:z[0],a:tl-z[2],b:tl-z[1],sd:z[3]=="L"?"왼쪽":"오른쪽",o:z[4]})).filter(z=>z.b>=10&&z.a<=tl+25&&(z.t=="W"||z.o<=35));
  const appDist=h.par==3?tl:h.par==4?Math.max(60,tl-200):Math.max(60,tl-380);
- const p3=h.par==3?`<p class="adv">실제 거리 느낌: 약 ${plays(tl,w,h.app,h.el)}m</p>`:"";
- const gust=w.g&&w.g>40?`<p class="note" style="color:var(--warn)">돌풍 최대 ${Math.round(w.g)}km/h — 낮은 탄도(한 클럽 크게 부드럽게)로.</p>`:"";
+ const tA=h.par>3?shotAdv(w,h.tee,bag()[0][1]):"",gA=shotAdv(w,h.app,appDist);
+ let plan=planHtml(h,i,tl,w);
+ const tS=h.par>3?shotShort(w,h.tee,bag()[0][1]):"",gS=shotShort(w,h.app,appDist);
+ if(tS)plan=plan.replace(/(<div class="sub">[^<]*<\/div>)/,`$1<div class="wl">바람: ${tS}</div>`);
+ if(gS)plan=plan.replace(/<\/div>$/,`<div class="wl">${h.par>3?"그린 샷 바람":"바람"}: ${gS}</div></div>`);
+ const wt=w.man?"직접 입력":w.now?"지금":fmtT(teeTime(C,h.n))+" 예보";
  return `<article class="hole" id="h${h.n}"><div class="in">
- <div class="hh"><h2>${h.n}번 홀</h2><span class="meta">파${h.par} · ${tl}m</span></div>
- <div class="pills"><span class="pill${(T=="wl"?h.wsi:h.si)<=4?" hard":""}">핸디캡 ${T=="wl"?h.wsi:h.si}</span>${T=="wl"?`<span class="pill">여자 티</span>`:""}${e?`<span class="pill">${e}</span>`:""}${front?`<span class="pill">그린 앞 ${front}m · 뒤 ${back}m</span>`:""}</div>
- ${planHtml(h,i,tl,w)}
- <div class="grid"><div class="map">${CANPH?`<button class="mapsw">${PHOTO?"그림 지도로":"사진 지도로"}</button>`:""}<svg data-i="${i}" role="img" aria-label="${h.n}번 홀 그림"></svg></div><div>
- <div class="box wind"><h4>바람 ${w.man?"(직접 입력)":w.now?"(지금 실시간)":"(예보 "+fmtT(teeTime(C,h.n))+" 무렵)"} · ${dirName(w.d)}풍 ${Math.round(w.s)}km/h</h4>
- ${h.par>3?`<div class="ln"><b>티샷</b><span class="adv">${shotAdv(w,h.tee,bag()[0][1])}</span></div>`:""}
- <div class="ln"><b>${h.par==3?"티샷":"그린"}</b><span class="adv">${shotAdv(w,h.app,appDist)}</span></div>${p3}${gust}</div>
- <div class="box"><h4>${T=="wl"?"홀 특징 (남자 티 기준 설명)":h.par==3?"티샷 (그린 공략)":"티샷"}</h4><p>${tips[0]}</p></div>
- <div class="box"><h4>${T=="wl"?"그린 공략":h.par==3?"공략 포인트":"세컨·그린 공략"}</h4><p>${tips[1]}</p></div>
- <div class="box"><h4>그린 경사</h4><p>${greenTxt(h)}</p><p class="note">그린 주변 지형으로 본 추정이에요. 그린 자체의 굴곡은 현장에서 꼭 확인하세요.${C=="JP"?" 잭스포인트는 애매하면 호수(동쪽) 쪽으로 더 흐른다고 보세요.":""}</p></div>
- ${hz.length?`<div class="box"><h4>위험 지역 (지금 티에서 거리)</h4><div class="hzl">${hz.map(z=>`<span class="hz ${z.t}">${z.t=="W"?"물":"벙커"} ${z.sd} ${Math.max(0,z.a)}~${z.b}m</span>`).join("")}</div></div>`:""}
+ <div class="map"><svg data-i="${i}" role="img" aria-label="${h.n}번 홀 그림"></svg>
+  <div class="wchip${w.g>40?" gust":""}">${wArrow(w,h.tee)}<div><b>${dirName(w.d)}풍 ${Math.round(w.s)}km/h</b><small>${w.g>40?`돌풍 ${Math.round(w.g)} · `:""}${wt}</small></div></div>
+  <div class="mtags"><span class="mtag${si<=4?" hard":""}">핸디캡 ${si}</span>${e?`<span class="mtag">${e}</span>`:""}</div></div>
+ <div class="sheet">${plan}
+ ${front?`<div class="gline"><span>그린 앞 <b>${front}m</b></span><span>뒤 <b>${back}m</b></span>${h.par==3?"":`<span>티에서 핀 <b>${tl}m</b></span>`}</div>`:""}
+ <div class="dt">
+ <h4>${T=="wl"?"홀 특징 (남자 티 기준 설명)":h.par==3?"공략":"티샷"}</h4><p>${tips[0]}</p>
+ <h4>${T=="wl"?"그린 공략":h.par==3?"공략 포인트":"세컨·그린 공략"}</h4><p>${tips[1]}</p>
+ <h4>그린 경사</h4><p>${greenTxt(h)}</p><p class="note">그린 주변 지형으로 본 추정이에요. 그린 자체의 굴곡은 현장에서 확인하세요.${C=="JP"?" 잭스포인트는 애매하면 호수(동쪽) 쪽으로 더 흐른다고 보세요.":""}</p>
+ ${hz.length?`<h4>위험 지역 (티에서 거리)</h4><div class="hzl">${hz.map(z=>`<span class="hz ${z.t}">${z.t=="W"?"물":"벙커"} ${z.sd} ${Math.max(0,z.a)}~${z.b}m</span>`).join("")}</div>`:""}
+ ${w.g>40?`<p class="note" style="color:var(--warn)">돌풍 최대 ${Math.round(w.g)}km/h — 낮은 탄도(한 클럽 크게, 부드럽게)로.</p>`:""}
+ ${i<17?`<button class="nxt" data-next="1">${h.n+1}번 홀로 ›</button>`:""}
  </div></div></div></article>`}
 let T="wh";try{T=localStorage.getItem("caddie-tee")||"wh"}catch(e){}
 function tee(){return T}
+function hdr(){const h=D[C][cur];$("tH").textContent=`${h.n}번 홀`;$("tS").textContent=`${NAME[C]} · 파${h.par} · ${h[tee()]}m`;$("prev").disabled=cur==0;$("next").disabled=cur==17}
 function render(soft){
- $("crs").innerHTML=["MC","JP"].map(c=>`<button class="${c==C?"on":""}" data-c="${c}">${NAME[c]}<small>${+FC[c].date.slice(8)}일 ${FC[c].tee} 티오프</small></button>`).join("");
  $("nums").innerHTML=D[C].map((h,i)=>`<button class="${i==cur?"on":""}" data-i="${i}" aria-label="${h.n}번 홀">${h.n}</button>`).join("");
- const w0=man&&man.c===C?{...man}:fcAt(C,teeTime(C,1)),wl=fcAt(C,teeTime(C,18));
- $("wx").innerHTML=`<div class="wxrow"><b>${+FC[C].date.slice(5,7)}/${+FC[C].date.slice(8)}</b>${man&&man.c===C?`<span>직접 입력 바람: ${dirName(man.d)}풍 ${man.s}km/h</span>`:`<span>${wxTxt(w0.c)} ${Math.round(w0.t)}~${Math.round(wl.t)}° · 비 ${w0.p}% · ${dirName(w0.d)}풍 ${Math.round(w0.s)}→${Math.round(wl.s)}km/h</span>${Math.max(w0.g,wl.g)>40?`<span class="warn">돌풍 ${Math.round(Math.max(w0.g,wl.g))}</span>`:""}`}</div>
- <div class="wxrow" style="margin-top:8px"><span class="teel">티</span><div class="seg" role="group" aria-label="티 선택">${[["wh","화이트"],["bl","블루"],["wl","여자"]].map(([k,n])=>`<button data-tee="${k}" class="${T==k?"on":""}" aria-pressed="${T==k}">${n}</button>`).join("")}</div></div>
- <div class="wxrow" style="margin-top:6px"><button class="wxbtn" id="wxbtn">바람 직접 입력</button><button class="wxbtn" id="bagbtn">내 클럽 거리</button><span class="note" style="margin:0">${man&&man.c===C?"":(LIVE[C]?`실시간 자동 반영 (${LIVE[C].at} 기준)`:FC.updated+" 기준 · 인터넷 되면 자동 갱신")}</span></div>`;
  $("deck").innerHTML=D[C].map(card).join("");
- document.querySelectorAll("#deck svg").forEach(s=>{const i=+s.dataset.i,h=D[C][i];draw(s,h,windFor(h.n),h[tee()]);ro.observe(s)});
+ document.querySelectorAll("#deck svg[data-i]").forEach(s=>{const i=+s.dataset.i,h=D[C][i];draw(s,h,windFor(h.n),h[tee()]);ro.observe(s)});
  $("about").innerHTML=`<p>홀 모양·벙커·물 위치는 지도 데이터, 오르막/내리막은 지형 고도로 계산한 추정치예요(±5m). 거리는 미터, ${T=="wh"?"화이트 티":T=="bl"?"블루 티":"여자 티(밀브룩 레드·잭스포인트 옐로)"} 기준. 바람 조정: 맞바람 10km/h당 약 한 클럽 더, 뒷바람은 그 절반.</p>`;
- requestAnimationFrame(()=>go(cur,false,soft))}
+ hdr();requestAnimationFrame(()=>go(cur,false,soft))}
 const ro=new ResizeObserver(es=>es.forEach(e=>{const s=e.target,h=D[C][+s.dataset.i];draw(s,h,windFor(h.n),h[tee()])}));
 function go(i,sm=true,soft){cur=Math.max(0,Math.min(17,i));const el=$("h"+(cur+1));if(el)$("deck").scrollTo({left:el.offsetLeft,behavior:sm?"smooth":"auto"});
  document.querySelectorAll("#nums button").forEach((b,j)=>b.classList.toggle("on",j==cur));const nb=$("nums").children[cur];if(nb)nb.scrollIntoView({inline:"center",block:"nearest"});
- $("prev").disabled=cur==0;$("next").textContent=cur==17?"마지막 홀":"다음 홀 ▶";if(!soft)window.scrollTo({top:0})}
-let st;$("deck").addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round($("deck").scrollLeft/$("deck").clientWidth);if(i!=cur){cur=i;document.querySelectorAll("#nums button").forEach((b,j)=>b.classList.toggle("on",j==cur));$("nums").children[cur]?.scrollIntoView({inline:"center",block:"nearest"})}},120)});
+ hdr();if(!soft)window.scrollTo({top:0})}
+let st;$("deck").addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round($("deck").scrollLeft/$("deck").clientWidth);if(i!=cur){cur=i;hdr();window.scrollTo({top:0});document.querySelectorAll("#nums button").forEach((b,j)=>b.classList.toggle("on",j==cur));$("nums").children[cur]?.scrollIntoView({inline:"center",block:"nearest"})}},120)});
 $("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
 $("nums").onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)};
-$("crs").onclick=e=>{const b=e.target.closest("button");if(b&&b.dataset.c!=C){C=b.dataset.c;cur=0;render()}};
+function drawSt(){const w0=man&&man.c===C?{...man}:fcAt(C,teeTime(C,1)),wl=fcAt(C,teeTime(C,18));
+ $("stb").innerHTML=`<div class="sg"><h5>코스</h5><div class="crs2">${["MC","JP"].map(c=>`<button class="${c==C?"on":""}" data-c="${c}">${NAME[c]}<small>${+FC[c].date.slice(8)}일 ${FC[c].tee} 티오프</small></button>`).join("")}</div></div>
+ <div class="sg"><h5>티</h5><div class="seg full">${[["wh","화이트"],["bl","블루"],["wl","여자"]].map(([k,n])=>`<button data-tee="${k}" class="${T==k?"on":""}">${n}</button>`).join("")}</div></div>
+ ${CANPH?`<div class="sg"><h5>지도</h5><div class="seg full"><button data-ph="1" class="${PHOTO?"on":""}">항공사진</button><button data-ph="0" class="${PHOTO?"":"on"}">그림 (햇빛 강할 때)</button></div></div>`:""}
+ <div class="sg"><h5>날씨 · ${+FC[C].date.slice(5,7)}월 ${+FC[C].date.slice(8)}일</h5><p style="color:var(--ink);font-size:16px;margin:0 0 4px">${man&&man.c===C?`직접 입력: ${dirName(man.d)}풍 ${man.s}km/h`:`${wxTxt(w0.c)} ${Math.round(w0.t)}~${Math.round(wl.t)}° · 비 ${w0.p}% · ${dirName(w0.d)}풍 ${Math.round(w0.s)}→${Math.round(wl.s)}km/h${Math.max(w0.g,wl.g)>40?` · 돌풍 ${Math.round(Math.max(w0.g,wl.g))}`:""}`}</p><p class="note" style="margin:0 0 10px">${LIVE[C]?`실시간 자동 반영 (${LIVE[C].at} 기준)`:FC.updated+" 기준 · 인터넷 되면 자동 갱신"}</p>
+ <button class="lnk" id="wxbtn">바람 직접 입력 <span>깃발 보고 맞추기 ›</span></button></div>
+ <div class="sg"><h5>클럽</h5><button class="lnk" id="bagbtn">내 클럽 거리 <span>${MYB?"내가 넣은 거리":"기본 거리"} ›</span></button></div>`}
 let pend={d:270,s:10};
 function drawEd(){const order=[7,0,1,6,-1,2,5,4,3];$("comp").innerHTML=order.map(k=>k<0?`<div class="mid">바람이<br>오는 쪽</div>`:`<button class="${pend.d==k*45?"on":""}" data-d="${k*45}">${DIRS[k]}</button>`).join("");
  $("spd").innerHTML=[0,5,10,15,20,30,40].map(v=>`<button class="${pend.s==v?"on":""}" data-s="${v}">${v}${v?"":" 무풍"}</button>`).join("")+`<div class="note" style="width:100%;text-align:center">km/h · 깃발이 살짝 흔들림 ≈10 · 쭉 펴짐 ≈20 · 펄럭이며 소리 ≈30+</div>`}
 document.addEventListener("click",e=>{
  if(e.target.id=="wxbtn"){openP("ed");{const w=windFor(cur+1);pend={d:Math.round(w.d/45)%8*45,s:Math.round(w.s/5)*5};drawEd()}}
- if(e.target.closest(".mapsw")){PHOTO=!PHOTO;try{localStorage.setItem("caddie-photo",PHOTO?"1":"0")}catch(_){}render(true)}
+ if(e.target.id=="setbtn"){drawSt();openP("st")}
+ if(e.target.closest("[data-next]"))go(cur+1);
+ const cb=e.target.closest("#stb [data-c]");if(cb&&cb.dataset.c!=C){C=cb.dataset.c;cur=0;render();drawSt()}
+ const pb2=e.target.closest("[data-ph]");if(pb2){PHOTO=pb2.dataset.ph=="1";try{localStorage.setItem("caddie-photo",PHOTO?"1":"0")}catch(_){}render(true);drawSt()}
  if(e.target.id=="bagbtn"){openP("bg");pb=JSON.parse(JSON.stringify(curB()));drawBg()}
- const tb=e.target.closest("[data-tee]");if(tb){T=tb.dataset.tee;try{localStorage.setItem("caddie-tee",T)}catch(_){}render(true)}
+ const tb=e.target.closest("[data-tee]");if(tb){T=tb.dataset.tee;try{localStorage.setItem("caddie-tee",T)}catch(_){}render(true);drawSt()}
  if(e.target.closest("[data-close]"))closeP();
  const d=e.target.closest("#comp button");if(d){pend.d=+d.dataset.d;drawEd()}
  const s=e.target.closest("#spd button");if(s){pend.s=+s.dataset.s;drawEd()}});
-$("edok").onclick=()=>{man={c:C,d:pend.d,s:pend.s};try{localStorage.setItem("caddie-man",JSON.stringify(man))}catch(_){}closeP();render(true)};
-$("edfc").onclick=()=>{man=null;try{localStorage.removeItem("caddie-man")}catch(_){}closeP();render(true)};
+$("edok").onclick=()=>{man={c:C,d:pend.d,s:pend.s};try{localStorage.setItem("caddie-man",JSON.stringify(man))}catch(_){}render(true);drawSt();closeP()};
+$("edfc").onclick=()=>{man=null;try{localStorage.removeItem("caddie-man")}catch(_){}render(true);drawSt();closeP()};
 document.addEventListener("keydown",e=>{if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)});
 
-const PH={ed:"wind",bg:"clubs"};let scrollY0=0;
-function openP(id){scrollY0=window.scrollY;for(const k in PH)$(k).classList.toggle("open",k==id);$(id).scrollTop=0;try{if(location.hash.slice(1)!=PH[id])location.hash=PH[id]}catch(_){}}
-function shut(){for(const k in PH)$(k).classList.remove("open");window.scrollTo(0,scrollY0)}
-function closeP(){if(Object.values(PH).includes(location.hash.slice(1))){history.back();setTimeout(()=>{if(document.querySelector(".ed.open"))shut()},400)}else shut()}
-window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(!Object.values(PH).includes(h))shut()});
-if(Object.values(PH).includes(location.hash.slice(1)))try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}
+const PH={st:"settings",ed:"wind",bg:"clubs"};let scrollY0=0;const HS=Object.values(PH);
+function show(id){for(const k in PH)$(k).classList.toggle("open",k==id);if(id)$(id).scrollTop=0;else window.scrollTo(0,scrollY0)}
+function openP(id){if(!document.querySelector(".ed.open"))scrollY0=window.scrollY;show(id);try{if(location.hash.slice(1)!=PH[id])location.hash=PH[id]}catch(_){}}
+function closeP(){if(HS.includes(location.hash.slice(1))){history.back();setTimeout(()=>{const h=location.hash.slice(1);if(!HS.includes(h))show(null)},450)}else show(null)}
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);const k=Object.keys(PH).find(k=>PH[k]==h);if(k){if(k=="st")drawSt();show(k)}else show(null)});
+if(HS.includes(location.hash.slice(1)))try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}
 let pb=null;
 function drawBg(){$("bg3").innerHTML=[["D","드라이버"],["H","제일 긴 우드·하이브리드"],["I","7번 아이언"]].map(([k,n])=>`<label for="bq${k}">${n}</label><input type="number" inputmode="numeric" id="bq${k}" value="${pb[k]}">`).join("");
  $("bgl").innerHTML=CL.map(([k,n])=>`<div class="bgr${pb.c[k].on?"":" off"}"><input type="checkbox" id="bc${k}" data-k="${k}" ${pb.c[k].on?"checked":""} aria-label="${n} 가지고 있음"><label for="bd${k}">${n}</label><input type="number" inputmode="numeric" id="bd${k}" data-k="${k}" value="${pb.c[k].d}"><span>m</span></div>`).join("")}
 function readBg(){for(const k of ["D","H","I"]){const v=+$("bq"+k).value;if(v>0)pb[k]=v}for(const [k] of CL){pb.c[k].on=$("bc"+k).checked;const v=+$("bd"+k).value;if(v>0)pb.c[k].d=v}}
 document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("#bgl")&&e.target.type=="checkbox")e.target.closest(".bgr").classList.toggle("off",!e.target.checked)});
 $("bgauto").onclick=()=>{readBg();const d=autoD(pb.D,pb.H,pb.I);for(const [k] of CL)pb.c[k].d=d[k];drawBg()};
-$("bgok").onclick=()=>{readBg();if(!bag.call&&0)return;MYB=pb;try{localStorage.setItem("caddie-bag",JSON.stringify(MYB))}catch(_){}closeP();render(true)};
+$("bgok").onclick=()=>{readBg();if(!bag.call&&0)return;MYB=pb;try{localStorage.setItem("caddie-bag",JSON.stringify(MYB))}catch(_){}render(true);drawSt();closeP()};
 $("bgdef").onclick=()=>{MYB=null;try{localStorage.removeItem("caddie-bag")}catch(_){}pb=JSON.parse(JSON.stringify(curB()));drawBg();render(true)};
 render();live();
-setTimeout(()=>{if(!CANPH||!navigator.onLine)return;try{if(localStorage.getItem("caddie-pre1"))return}catch(e){}const urls=new Set();for(const c of ["MC","JP"])D[c].forEach(h=>{const sp=SP[c][h.n-1],line=sp.line;let L=0;for(let i=1;i<line.length;i++)L+=Math.hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1]);const W=374,H=440,T0=along(line,Math.max(0,L-h.wh)),y0=T0[1]-12,gy=line[line.length-1][1],s=Math.min((H-24)/(gy+28-y0),W/150),cx=W/2-((Math.min(...line.map(p=>p[0]))+Math.max(...line.map(p=>p[0])))/2)*s;for(const m of tiles(c,h.n,cx,s,y0,W,H).matchAll(/href="([^"]+)"/g))urls.add(m[1])});const list=[...urls];let i=0;const next=()=>{if(i>=list.length){try{localStorage.setItem("caddie-pre1","1")}catch(e){}return}fetch(list[i++],{mode:"no-cors"}).catch(()=>{}).finally(next)};for(let k=0;k<4;k++)next()},4000);
+setTimeout(()=>{if(!CANPH||!navigator.onLine)return;try{if(localStorage.getItem("caddie-pre1"))return}catch(e){}const urls=new Set();for(const c of ["MC","JP"])D[c].forEach(h=>{const sp=SP[c][h.n-1],line=sp.line;let L=0;for(let i=1;i<line.length;i++)L+=Math.hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1]);const W=390,H=440,T0=along(line,Math.max(0,L-h.wh)),y0=T0[1]-6,gy=line[line.length-1][1],s=Math.min((H-BOT-TOPP)/(gy+22-y0),W/150),cx=W/2-((Math.min(...line.map(p=>p[0]))+Math.max(...line.map(p=>p[0])))/2)*s;for(const m of tiles(c,h.n,cx,s,y0,W,H).matchAll(/href="([^"]+)"/g))urls.add(m[1])});const list=[...urls];let i=0;const next=()=>{if(i>=list.length){try{localStorage.setItem("caddie-pre1","1")}catch(e){}return}fetch(list[i++],{mode:"no-cors"}).catch(()=>{}).finally(next)};for(let k=0;k<4;k++)next()},4000);
 setInterval(live,600000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)live()});
 }
 </script>
