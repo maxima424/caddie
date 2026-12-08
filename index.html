@@ -30,22 +30,23 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 </head>
 <body>
 <style>
-.top{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff;padding:calc(6px + env(safe-area-inset-top)) 8px 6px}
-.hrow{display:flex;align-items:center;gap:4px}
-.hnav{flex:none;width:52px;height:52px;border:0;border-radius:14px;background:transparent;color:#fff;font-size:34px;line-height:1;font-weight:300}
-.hnav:disabled{opacity:.25}
-.ttl{flex:1;text-align:center;line-height:1.15}
-.ttl b{display:block;font-size:24px;font-weight:900;letter-spacing:-.3px}
-.ttl span{font-size:14px;opacity:.85}
-.setb{flex:none;height:40px;padding:0 12px;border:1.5px solid #ffffff55;border-radius:20px;background:transparent;color:#fff;font-size:14px;font-weight:700}
-.nums{display:flex;gap:5px;overflow-x:auto;padding:6px 4px 2px;scrollbar-width:none}
+.top{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 10px 8px}
+.hrow{display:flex;align-items:center;gap:8px}
+.hnav{flex:none;min-width:78px;height:56px;padding:0 10px;border:0;border-radius:16px;background:#ffd54a;color:#0f3d22;font-size:19px;font-weight:900}
+.hnav:disabled{background:#ffffff22;color:#ffffff55}
+.ttl{flex:1;text-align:center;line-height:1.1}
+.ttl b{display:block;font-size:32px;font-weight:900;letter-spacing:-.5px}
+.ttl span{display:block;margin-top:3px;font-size:19px;font-weight:800;color:#ffd54a}
+.nrow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.setb{flex:none;height:44px;padding:0 14px;border:2px solid #ffffff88;border-radius:22px;background:transparent;color:#fff;font-size:16px;font-weight:800}
+.nums{flex:1;display:flex;gap:6px;overflow-x:auto;padding:2px;scrollbar-width:none}
 .nums::-webkit-scrollbar{display:none}
-.nums button{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:#ffffff1a;color:#ffffffcc;font-weight:700;font-size:14px}
+.nums button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-weight:800;font-size:17px}
 .nums button.on{background:#ffd54a;color:#0f3d22}
 </style>
 <header class="top">
- <div class="hrow"><button class="hnav" id="prev" aria-label="이전 홀">‹</button><div class="ttl"><b id="tH"></b><span id="tS"></span></div><button class="hnav" id="next" aria-label="다음 홀">›</button><button class="setb" id="setbtn">설정</button></div>
- <div class="nums" id="nums" aria-label="홀 번호"></div>
+ <div class="hrow"><button class="hnav" id="prev" aria-label="이전 홀">◀ 이전</button><div class="ttl"><b id="tH"></b><span id="tS"></span></div><button class="hnav" id="next" aria-label="다음 홀">다음 ▶</button></div>
+ <div class="nrow"><button class="setb" id="setbtn">설정</button><div class="nums" id="nums" aria-label="홀 번호"></div></div>
 </header>
 
 <style>
@@ -60,7 +61,7 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .seg button.on{background:var(--g);color:#fff}
 .teel{font-weight:700;font-size:15px}
 .ed h3{display:none}
-.ed p{margin:0 0 10px;color:var(--mut);font-size:15px}
+.ed p{margin:0 0 10px;color:var(--mut);font-size:17px}
 .comp{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-bottom:12px}
 .comp button{height:56px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:700;font-size:16px}
 .comp button.on{background:var(--g);color:#fff;border-color:var(--g)}
@@ -77,13 +78,13 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
  <div id="stb"></div>
 </section>
 <style>
-.sg{margin:0 0 22px}.sg h5{margin:0 0 8px;font-size:14px;color:var(--mut);font-weight:700}
+.sg{margin:0 0 24px}.sg h5{margin:0 0 8px;font-size:17px;color:var(--mut);font-weight:800}
 .crs2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .crs2 button{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:17px;line-height:1.25}
 .crs2 button small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
 .crs2 button.on{border-color:var(--g);background:var(--g);color:#fff}.crs2 button.on small{color:#ffffffcc}
 .seg.full{display:flex}.seg.full button{flex:1;min-height:50px;font-size:16px}
-.lnk{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:58px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:17px;margin-bottom:8px;text-align:left}
+.lnk{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:62px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:19px;margin-bottom:8px;text-align:left}
 .lnk span{font-weight:500;font-size:14px;color:var(--mut)}
 </style>
 <section class="ed" id="ed" aria-label="오늘 바람 직접 입력">
@@ -120,34 +121,34 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .deck::-webkit-scrollbar{display:none}
 .hole{flex:0 0 100%;scroll-snap-align:start;padding:0 0 40px}
 .in{max-width:760px;margin:0 auto}
-.map{position:relative;height:clamp(330px,calc(100svh - 430px),560px);background:var(--rough);overflow:hidden}
+.map{position:relative;height:clamp(300px,calc(100svh - 500px),560px);background:var(--rough);overflow:hidden}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .wchip{position:absolute;z-index:2;left:8px;top:8px;display:flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border-radius:14px;background:rgba(8,24,15,.82);color:#fff;backdrop-filter:blur(4px)}
-.wchip svg{position:static;width:36px;height:36px;flex:none}
-.wchip b{display:block;font-size:16px;line-height:1.15}.wchip small{font-size:12.5px;opacity:.85}
+.wchip svg{position:static;width:42px;height:42px;flex:none}
+.wchip b{display:block;font-size:19px;line-height:1.15}.wchip small{font-size:15px;opacity:.9}
 .wchip.gust small{color:#ffb38a;opacity:1}
 .mtags{position:absolute;z-index:2;right:8px;top:8px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.mtag{padding:4px 10px;border-radius:12px;background:rgba(8,24,15,.82);color:#fff;font-size:13.5px;font-weight:700}
+.mtag{padding:6px 12px;border-radius:12px;background:rgba(8,24,15,.85);color:#fff;font-size:17px;font-weight:800}
 .mtag.hard{background:#c2410c}
 .sheet{position:relative;margin-top:-18px;border-radius:20px 20px 0 0;background:var(--card);padding:16px max(4vw,16px) 0;box-shadow:0 -6px 20px #0002}
-.plan .row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:10px 0 2px;border-top:1px solid var(--line)}
+.plan .row{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:10px 0 2px;border-top:1px solid var(--line)}
 .plan .row:first-child{border-top:0;padding-top:2px}
-.plan .k{font-size:13.5px;color:var(--mut);font-weight:700}
-.plan .club{font-size:23px;font-weight:900;line-height:1.15;letter-spacing:-.3px}
-.plan .d{font-size:23px;font-weight:900;color:var(--g);white-space:nowrap}
-.plan .sub{margin:0 0 6px 60px;font-size:15px;color:var(--mut);line-height:1.35}
-.plan .wl{margin:2px 0 8px 60px;font-size:14.5px;font-weight:700;color:var(--warn);line-height:1.35}
+.plan .k{font-size:17px;color:var(--mut);font-weight:800}
+.plan .club{font-size:30px;font-weight:900;line-height:1.15;letter-spacing:-.5px}
+.plan .d{font-size:30px;font-weight:900;color:var(--g);white-space:nowrap}
+.plan .sub{margin:2px 0 6px 66px;font-size:19px;color:var(--ink);opacity:.8;line-height:1.4}
+.plan .wl{margin:2px 0 8px 66px;font-size:19px;font-weight:800;color:var(--warn);line-height:1.4}
 .plan .wadv{grid-column:2/4;font-size:14.5px;font-weight:700;color:var(--warn);margin-top:2px}
-.gline{display:flex;gap:14px;flex-wrap:wrap;font-size:14.5px;color:var(--mut);padding:10px 0 4px}
+.gline{display:flex;gap:16px;flex-wrap:wrap;font-size:19px;color:var(--mut);padding:12px 0 6px}
 .gline b{color:var(--ink)}
 .dt{border-top:8px solid var(--bg);margin:14px calc(-1*max(4vw,16px)) 0;padding:6px max(4vw,16px) 0}
-.dt h4{margin:14px 0 4px;font-size:14px;color:var(--g);font-weight:800}
-.dt p{margin:0;font-size:16.5px;line-height:1.5}
+.dt h4{margin:18px 0 4px;font-size:18px;color:var(--g);font-weight:900}
+.dt p{margin:0;font-size:20px;line-height:1.55}
 .hzl{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.hz{font-size:14px;padding:4px 10px;border-radius:10px;white-space:nowrap;font-weight:700}
+.hz{font-size:17px;padding:6px 12px;border-radius:10px;white-space:nowrap;font-weight:700}
 .hz.B{background:var(--sand);color:#3b2f10}.hz.W{background:var(--wat);color:#fff}
-.note{font-size:13px;color:var(--mut);margin-top:6px}
-.nxt{display:block;width:100%;min-height:56px;margin:22px 0 0;border:0;border-radius:16px;background:var(--g);color:#fff;font-size:18px;font-weight:800}
+.note{font-size:16px;color:var(--mut);margin-top:8px}
+.nxt{display:block;width:100%;min-height:64px;margin:24px 0 0;border:0;border-radius:18px;background:#ffd54a;color:#0f3d22;font-size:21px;font-weight:900}
 </style>
 <main class="deck" id="deck" aria-live="polite"></main>
 
@@ -256,7 +257,7 @@ function draw(svg,h,w,tl){const W=svg.clientWidth,H=svg.clientHeight;if(!W)retur
 
  svg.innerHTML=g}
 function planHtml(h,i,tl,w){const p=PLAN[C][i];if(h.par!=3&&T=="wl"){const W=wPlan(h,tl),lab=["티샷","세컨","3번째","4번째","5번째"];return `<div class="plan">`+W.shots.map((s,k)=>`<div class="row"><span class="k">${lab[k]}</span><span class="club">${s[0]}</span><span class="d">${s[1]}m</span></div>`+(s[2]||k==0?`<div class="sub">${k==0?"가운데 겨냥":""}${s[2]?(k==0?" · ":"")+s[2]:""}</div>`:"")).join("")+`<div class="row"><span class="k">${lab[W.shots.length]}</span><span class="club">${clubFor(W.leave)||"그린까지"}</span><span class="d">${clubFor(W.leave)?"":"약 "}${W.leave}m</span></div></div>`}
- if(h.par!=3&&p[4]==="go"){const r=tl-p[1];return `<div class="plan"><div class="row"><span class="k">티샷</span><span class="club">${clubPick(p[1],p[0])}</span><span class="d">${p[1]}m</span></div><div class="sub">오른쪽 ${p[2]}m 겨냥 · ${p[3]}</div><div class="row"><span class="k">세컨</span><span class="club">${clubPick(r,"3번 하이브리드")}</span><span class="d">${r}m</span></div><div class="sub">2온 도전 — 내리막이라 실제로 덜 감. 그린 가운데 앞쪽 겨냥</div><div class="row"><span class="k">미스면</span><span class="club">${clubPick(r-90,"7번 아이언")} 끊기</span><span class="d">→ ${clubPick(90,"56도")} 90m</span></div></div>`}
+ if(h.par!=3&&p[4]==="go"){const r=tl-p[1];return `<div class="plan"><div class="row"><span class="k">티샷</span><span class="club">${clubPick(p[1],p[0])}</span><span class="d">${p[1]}m</span></div><div class="sub">오른쪽 ${p[2]}m 겨냥 · ${p[3]}</div><div class="row"><span class="k">세컨</span><span class="club">${clubPick(r,"3번 하이브리드")}</span><span class="d">${r}m</span></div><div class="sub">2온 도전 — 내리막이라 실제로 덜 감. 그린 가운데 앞쪽 겨냥</div><div class="row"><span class="k">미스면</span><span class="club">${clubPick(r-90,"7번 아이언")}</span><span class="d">끊기</span></div><div class="sub">그다음 ${clubPick(90,"56도")} 90m 남기기</div></div>`}
  if(h.par==3)return `<div class="plan"><div class="row"><span class="k">티샷</span><span class="club">${clubFor(plays(tl,w,h.app,h.el))||"그린 가운데"}</span><span class="d">${plays(tl,w,h.app,h.el)}m</span></div><div class="sub">그린 가운데 겨냥 · 실제 ${tl}m, 바람·높낮이 넣으면 ${plays(tl,w,h.app,h.el)}m</div></div>`;
  const lay=p[4]?Math.max(0,p[4]-(h.bk-tl)>0?p[4]-Math.max(0,h.bk-tl):p[4]):0,leave=Math.max(0,tl-p[1]-(lay?0:0)),aim=p[2]==0?"가운데":p[2]>0?`오른쪽 ${p[2]}m`:`왼쪽 ${-p[2]}m`;
  const lp=typeof p[4]=="number"?Math.max(p[1]+60,tl-(h.wh-p[4])):0;
@@ -274,7 +275,7 @@ function card(h,i){const tl=h[tee()],w=windFor(h.n),tips=TIPS[C][i],e=elTxt(h.el
  return `<article class="hole" id="h${h.n}"><div class="in">
  <div class="map"><svg data-i="${i}" role="img" aria-label="${h.n}번 홀 그림"></svg>
   <div class="wchip${w.g>40?" gust":""}">${wArrow(w,h.tee)}<div><b>${dirName(w.d)}풍 ${Math.round(w.s)}km/h</b><small>${w.g>40?`돌풍 ${Math.round(w.g)} · `:""}${wt}</small></div></div>
-  <div class="mtags"><span class="mtag${si<=4?" hard":""}">핸디캡 ${si}</span>${e?`<span class="mtag">${e}</span>`:""}</div></div>
+  <div class="mtags">${si<=4?`<span class="mtag hard">어려운 홀</span>`:""}${e?`<span class="mtag">${e}</span>`:""}</div></div>
  <div class="sheet">${plan}
  ${front?`<div class="gline"><span>그린 앞 <b>${front}m</b></span><span>뒤 <b>${back}m</b></span>${h.par==3?"":`<span>티에서 핀 <b>${tl}m</b></span>`}</div>`:""}
  <div class="dt">
@@ -283,11 +284,11 @@ function card(h,i){const tl=h[tee()],w=windFor(h.n),tips=TIPS[C][i],e=elTxt(h.el
  <h4>그린 경사</h4><p>${greenTxt(h)}</p><p class="note">그린 주변 지형으로 본 추정이에요. 그린 자체의 굴곡은 현장에서 확인하세요.${C=="JP"?" 잭스포인트는 애매하면 호수(동쪽) 쪽으로 더 흐른다고 보세요.":""}</p>
  ${hz.length?`<h4>위험 지역 (티에서 거리)</h4><div class="hzl">${hz.map(z=>`<span class="hz ${z.t}">${z.t=="W"?"물":"벙커"} ${z.sd} ${Math.max(0,z.a)}~${z.b}m</span>`).join("")}</div>`:""}
  ${w.g>40?`<p class="note" style="color:var(--warn)">돌풍 최대 ${Math.round(w.g)}km/h — 낮은 탄도(한 클럽 크게, 부드럽게)로.</p>`:""}
- ${i<17?`<button class="nxt" data-next="1">${h.n+1}번 홀로 ›</button>`:""}
+ ${i<17?`<button class="nxt" data-next="1">다음 ${h.n+1}번 홀로 ▶</button>`:""}
  </div></div></div></article>`}
 let T="wh";try{T=localStorage.getItem("caddie-tee")||"wh"}catch(e){}
 function tee(){return T}
-function hdr(){const h=D[C][cur];$("tH").textContent=`${h.n}번 홀`;$("tS").textContent=`${NAME[C]} · 파${h.par} · ${h[tee()]}m`;$("prev").disabled=cur==0;$("next").disabled=cur==17}
+function hdr(){const h=D[C][cur];$("tH").textContent=`${h.n}번 홀`;$("tS").textContent=`파${h.par} · ${h[tee()]}m · 핸디캡 ${T=="wl"?h.wsi:h.si}`;$("prev").disabled=cur==0;$("next").disabled=cur==17}
 function render(soft){
  $("nums").innerHTML=D[C].map((h,i)=>`<button class="${i==cur?"on":""}" data-i="${i}" aria-label="${h.n}번 홀">${h.n}</button>`).join("");
  $("deck").innerHTML=D[C].map(card).join("");
