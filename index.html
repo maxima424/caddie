@@ -231,7 +231,8 @@ function shotAdv(w,head,dist){const {hd,cr}=rel(w,head);const out=[];
  return out.join(" · ")||"바람 영향 적음"}
 function plays(dist,w,head,el){const {hd}=rel(w,head);const mph=hd/1.609;return Math.round(dist*(1+(mph>0?.01*mph:.005*mph))+el)}
 function greenTxt(h){const r=((h.gf-h.app)%360+360)%360;if(h.gg<3)return "그린 주변 지형 거의 평평 — 현장에서 경사 확인";
- const s=r<45||r>=315?"뒤쪽이 낮음(앞→뒤 내리막): 핀 넘기면 어려운 내리막 칩·퍼팅. 짧게 치기":r<135?"오른쪽이 낮음: 퍼팅이 오른쪽으로 흐름. 핀 왼쪽(높은 쪽)은 피하고 그 아래에":r<225?"앞쪽이 낮음(뒤→앞 내리막): 핀보다 짧게 쳐서 오르막 퍼팅 남기기":"왼쪽이 낮음: 퍼팅이 왼쪽으로 흐름. 핀 오른쪽(높은 쪽)은 피하기";
+ const side=r>=45&&r<135?"R":r>=225&&r<315?"L":"",G=h.G||[-15,15],nb=side&&h.hz.some(z=>z[0]=="B"&&z[3]==side&&z[4]<=25&&z[2]>=G[0]-5&&z[1]<=G[1]+5),sn=side=="L"?"왼쪽":"오른쪽",hi=side=="L"?"오른쪽":"왼쪽";
+ const s=r<45||r>=315?"그린이 뒤쪽으로 기울어 있음 → 공이 뒤로 굴러감. 핀을 넘기면 빠른 내리막 칩·퍼팅이니 핀보다 짧게":r>=135&&r<225?"그린이 앞쪽으로 기울어 있음 → 핀보다 짧게(앞에) 서면 오르막 퍼팅이라 쉬움. 핀을 넘기면 빠른 내리막 퍼팅":`그린이 ${sn}으로 기울어 있음 → 퍼팅이 ${sn}으로 휨. 공이 핀보다 ${sn}(낮은 쪽)에 서면 오르막 퍼팅이라 쉽고, 핀 ${hi}(높은 쪽)에 서면 빠른 내리막 퍼팅이라 어려움`+(nb?`. 단, 그린 밖 ${sn}엔 벙커 — 그린 가운데로 쳐서 그린 안에서만 핀 ${sn}에 남기기`:"");
  return s+(h.gg>12?" (주변 경사 심함)":"")}
 function elTxt(e){return Math.abs(e)<8?"":e>0?`오르막 약 ${e}m`:`내리막 약 ${-e}m`}
 function arrow(cx,cy,ang,len,col){const a=ang*Math.PI/180,dx=Math.sin(a),dy=-Math.cos(a);const x1=cx-dx*len/2,y1=cy-dy*len/2,x2=cx+dx*len/2,y2=cy+dy*len/2;const px=-dy,py=dx;
@@ -367,7 +368,7 @@ function drawSt(){const w0=man&&man.c===C?{...man}:fcAt(C,teeTime(C,1)),wl=fcAt(
  ${CANPH?`<div class="sg"><h5>지도</h5><div class="seg full"><button data-ph="1" class="${PHOTO?"on":""}">항공사진</button><button data-ph="0" class="${PHOTO?"":"on"}">그림 (햇빛 강할 때)</button></div></div>`:""}
  <div class="sg"><h5>날씨 · ${+FC[C].date.slice(5,7)}월 ${+FC[C].date.slice(8)}일</h5><p style="color:var(--ink);font-size:16px;margin:0 0 4px">${man&&man.c===C?`직접 입력: ${dirName(man.d)}풍 ${man.s}km/h`:`${wxTxt(w0.c)} ${Math.round(w0.t)}~${Math.round(wl.t)}° · 비 ${w0.p}% · ${dirName(w0.d)}풍 ${Math.round(w0.s)}→${Math.round(wl.s)}km/h${Math.max(w0.g,wl.g)>40?` · 돌풍 ${Math.round(Math.max(w0.g,wl.g))}`:""}`}</p><p class="note" style="margin:0 0 10px">${LIVE[C]?`실시간 자동 반영 (${LIVE[C].at} 기준)`:FC.updated+" 기준 · 인터넷 되면 자동 갱신"}</p>
  <button class="lnk" id="wxbtn">바람 직접 입력 <span>깃발 보고 맞추기 ›</span></button></div>
- <div class="sg"><h5>클럽</h5><button class="lnk" id="bagbtn">내 클럽 거리 <span>${MYB?"내가 넣은 거리":"기본 거리"} ›</span></button></div><p class="note" id="gpsst" style="text-align:center"></p><p class="note" style="text-align:center">버전 12월 9일 13차</p>`}
+ <div class="sg"><h5>클럽</h5><button class="lnk" id="bagbtn">내 클럽 거리 <span>${MYB?"내가 넣은 거리":"기본 거리"} ›</span></button></div><p class="note" id="gpsst" style="text-align:center"></p><p class="note" style="text-align:center">버전 12월 9일 14차</p>`}
 let pend={d:270,s:10};
 function drawEd(){const order=[7,0,1,6,-1,2,5,4,3];$("comp").innerHTML=order.map(k=>k<0?`<div class="mid">바람이<br>오는 쪽</div>`:`<button class="${pend.d==k*45?"on":""}" data-d="${k*45}">${DIRS[k]}</button>`).join("");
  $("spd").innerHTML=[0,5,10,15,20,30,40].map(v=>`<button class="${pend.s==v?"on":""}" data-s="${v}">${v}${v?"":" 무풍"}</button>`).join("")+`<div class="note" style="width:100%;text-align:center">km/h · 깃발이 살짝 흔들림 ≈10 · 쭉 펴짐 ≈20 · 펄럭이며 소리 ≈30+</div>`}
