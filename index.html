@@ -132,7 +132,8 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .hole{flex:0 0 100%;scroll-snap-align:start;padding:0 0 110px}
 .in{max-width:760px;margin:0 auto}
 .map{position:relative;height:clamp(380px,calc(100svh - 430px),640px);background:var(--rough);overflow:hidden}
-.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map svg{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 0}
+.zb{position:absolute;z-index:3;left:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}.zb button{width:52px;height:52px;border:0;border-radius:14px;background:#0e1a2be6;color:#fff;font-size:30px;font-weight:900;line-height:1;box-shadow:inset 0 0 0 2px #4b6488,0 2px 8px #0005}.zb button[data-z="-1"]{display:none}.map.zoomed .zb button[data-z="-1"]{display:block}.map.zoomed{touch-action:none}
 .wchip{position:absolute;z-index:2;left:6px;top:6px;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:12px;background:rgba(8,24,15,.82);color:#fff;backdrop-filter:blur(4px)}
 .wchip svg{position:static;width:34px;height:34px;flex:none}
 .wchip b{display:block;font-size:18px;line-height:1.15}.wchip small{font-size:15px;opacity:.9}
@@ -313,7 +314,7 @@ function card(h,i){const tl=h[tee()],w=windFor(h.n),tips=TIPS[C][i],e=elTxt(h.el
  return `<article class="hole" id="h${h.n}"><div class="in">
  <div class="map"><svg data-i="${i}" role="img" aria-label="${h.n}번 홀 그림"></svg>
   <div class="wchip${w.g>40?" gust":""}">${wArrow(w,h.tee)}<div><b>${dirName(w.d)}풍 ${Math.round(w.s)}km/h</b>${w.g>40?`<small>돌풍 ${Math.round(w.g)}</small>`:""}</div></div>
-  <button class="gvb" data-gv="${h.n}">${GV==h.n?"홀 전체 보기":"그린 보기"}</button><div class="mtags">${si<=4?`<span class="mtag hard">어려운 홀</span>`:""}${e?`<span class="mtag">${e.replace("약 ","")}</span>`:""}</div></div>
+  <div class="zb"><button data-z="1" aria-label="확대">＋</button><button data-z="-1" aria-label="축소">－</button></div><button class="gvb" data-gv="${h.n}">${GV==h.n?"홀 전체 보기":"그린 보기"}</button><div class="mtags">${si<=4?`<span class="mtag hard">어려운 홀</span>`:""}${e?`<span class="mtag">${e.replace("약 ","")}</span>`:""}</div></div>
  <div class="sheet">${plan}
  ${front?`<div class="gline"><span class="gl0">그린까지</span><div class="g3"><span>앞<b>${front}</b></span><span class="gc">가운데<b>${tl}</b></span><span>뒤<b>${back}</b></span></div></div>`:""}
  <div class="dt">
@@ -346,7 +347,7 @@ function drawSt(){const w0=man&&man.c===C?{...man}:fcAt(C,teeTime(C,1)),wl=fcAt(
  ${CANPH?`<div class="sg"><h5>지도</h5><div class="seg full"><button data-ph="1" class="${PHOTO?"on":""}">항공사진</button><button data-ph="0" class="${PHOTO?"":"on"}">그림 (햇빛 강할 때)</button></div></div>`:""}
  <div class="sg"><h5>날씨 · ${+FC[C].date.slice(5,7)}월 ${+FC[C].date.slice(8)}일</h5><p style="color:var(--ink);font-size:16px;margin:0 0 4px">${man&&man.c===C?`직접 입력: ${dirName(man.d)}풍 ${man.s}km/h`:`${wxTxt(w0.c)} ${Math.round(w0.t)}~${Math.round(wl.t)}° · 비 ${w0.p}% · ${dirName(w0.d)}풍 ${Math.round(w0.s)}→${Math.round(wl.s)}km/h${Math.max(w0.g,wl.g)>40?` · 돌풍 ${Math.round(Math.max(w0.g,wl.g))}`:""}`}</p><p class="note" style="margin:0 0 10px">${LIVE[C]?`실시간 자동 반영 (${LIVE[C].at} 기준)`:FC.updated+" 기준 · 인터넷 되면 자동 갱신"}</p>
  <button class="lnk" id="wxbtn">바람 직접 입력 <span>깃발 보고 맞추기 ›</span></button></div>
- <div class="sg"><h5>클럽</h5><button class="lnk" id="bagbtn">내 클럽 거리 <span>${MYB?"내가 넣은 거리":"기본 거리"} ›</span></button></div><p class="note" style="text-align:center">버전 12월 9일 7차</p>`}
+ <div class="sg"><h5>클럽</h5><button class="lnk" id="bagbtn">내 클럽 거리 <span>${MYB?"내가 넣은 거리":"기본 거리"} ›</span></button></div><p class="note" style="text-align:center">버전 12월 9일 8차</p>`}
 let pend={d:270,s:10};
 function drawEd(){const order=[7,0,1,6,-1,2,5,4,3];$("comp").innerHTML=order.map(k=>k<0?`<div class="mid">바람이<br>오는 쪽</div>`:`<button class="${pend.d==k*45?"on":""}" data-d="${k*45}">${DIRS[k]}</button>`).join("");
  $("spd").innerHTML=[0,5,10,15,20,30,40].map(v=>`<button class="${pend.s==v?"on":""}" data-s="${v}">${v}${v?"":" 무풍"}</button>`).join("")+`<div class="note" style="width:100%;text-align:center">km/h · 깃발이 살짝 흔들림 ≈10 · 쭉 펴짐 ≈20 · 펄럭이며 소리 ≈30+</div>`}
@@ -385,6 +386,26 @@ render();live();
 setTimeout(()=>{if(!CANPH||!navigator.onLine)return;try{if(localStorage.getItem("caddie-pre1"))return}catch(e){}const urls=new Set();for(const c of ["MC","JP"])D[c].forEach(h=>{const sp=SP[c][h.n-1],line=sp.line;let L=0;for(let i=1;i<line.length;i++)L+=Math.hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1]);const W=390,H=440,T0=along(line,Math.max(0,L-h.wh)),y0=T0[1]-6,gy=line[line.length-1][1],s=Math.min((H-BOT-TOPP)/(gy+22-y0),W/110),cx=W/2-((Math.min(...line.map(p=>p[0]))+Math.max(...line.map(p=>p[0])))/2)*s;for(const m of tiles(c,h.n,cx,s,y0,W,H).matchAll(/href="([^"]+)"/g))urls.add(m[1])});const list=[...urls];let i=0;const next=()=>{if(i>=list.length){try{localStorage.setItem("caddie-pre1","1")}catch(e){}return}fetch(list[i++],{mode:"no-cors"}).catch(()=>{}).finally(next)};for(let k=0;k<4;k++)next()},4000);
 setInterval(live,600000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)live()});
 }
+</script>
+<script>
+/* 지도 확대: 두 손가락 벌리기 · 두 번 톡톡 · ＋/－ 버튼. 확대 중엔 한 손가락으로 지도 이동(홀 넘김은 아래 버튼). 홀 바뀌면 원래대로. */
+(()=>{const Z={},key=m=>(m.closest(".hole")||{}).id,gz=m=>Z[key(m)]||{z:1,x:0,y:0};
+const ap=(m,st)=>{const W=m.clientWidth,H=m.clientHeight;st.z=Math.min(4,Math.max(1,st.z));st.x=Math.min(0,Math.max(W-W*st.z,st.x));st.y=Math.min(0,Math.max(H-H*st.z,st.y));if(st.z<1.02){st.z=1;st.x=0;st.y=0}Z[key(m)]=st;const sv=m.querySelector("svg[data-i]");if(sv)sv.style.transform=st.z==1?"":`translate(${st.x}px,${st.y}px) scale(${st.z})`;m.classList.toggle("zoomed",st.z>1)};
+const zoomAt=(m,f,px,py)=>{const o=gz(m),z=Math.min(4,Math.max(1,o.z*f)),k=z/o.z;ap(m,{z,x:px-(px-o.x)*k,y:py-(py-o.y)*k})};
+const reset=m=>ap(m,{z:1,x:0,y:0});window.mapReset=()=>{for(const k in Z)delete Z[k];document.querySelectorAll(".map.zoomed").forEach(reset)};
+const deck=document.getElementById("deck");let g=null,lastTap=0;
+const rel=(m,t)=>{const r=m.getBoundingClientRect();return [t.clientX-r.left,t.clientY-r.top]};
+deck.addEventListener("touchstart",e=>{const m=e.target.closest(".map");if(!m||e.target.closest("button"))return;const o=gz(m);
+ if(e.touches.length==2){const a=rel(m,e.touches[0]),b=rel(m,e.touches[1]);g={m,t:"p",d:Math.hypot(a[0]-b[0],a[1]-b[1]),c:[(a[0]+b[0])/2,(a[1]+b[1])/2],o:{...o}};e.preventDefault();return}
+ if(e.touches.length==1){const p=rel(m,e.touches[0]),now=Date.now();if(now-lastTap<300){lastTap=0;g=null;e.preventDefault();o.z>1?reset(m):zoomAt(m,2.2,p[0],p[1]);return}lastTap=now;if(o.z>1){g={m,t:"m",p,o:{...o}};e.preventDefault()}}},{passive:false});
+deck.addEventListener("touchmove",e=>{if(!g)return;const m=g.m;e.preventDefault();
+ if(g.t=="p"&&e.touches.length>=2){const a=rel(m,e.touches[0]),b=rel(m,e.touches[1]),d=Math.hypot(a[0]-b[0],a[1]-b[1]),c=[(a[0]+b[0])/2,(a[1]+b[1])/2];const z=Math.min(4,Math.max(1,g.o.z*d/g.d)),k=z/g.o.z;ap(m,{z,x:c[0]-(g.c[0]-g.o.x)*k,y:c[1]-(g.c[1]-g.o.y)*k})}
+ else if(g.t=="m"&&e.touches.length==1){const p=rel(m,e.touches[0]);ap(m,{z:g.o.z,x:g.o.x+p[0]-g.p[0],y:g.o.y+p[1]-g.p[1]})}},{passive:false});
+deck.addEventListener("touchend",e=>{if(g&&e.touches.length==0)g=null;if(g&&g.t=="p"&&e.touches.length==1)g=null});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(b){const m=b.closest(".map");zoomAt(m,+b.dataset.z>0?1.6:1/1.6,m.clientWidth/2,m.clientHeight/2);return}const gv=e.target.closest("[data-gv]");if(gv)reset(gv.closest(".map"))},true);
+new MutationObserver(()=>{for(const k in Z){const m=document.querySelector(`#${k} .map`);if(m&&Z[k].z>1)ap(m,{...Z[k]})}}).observe(deck,{childList:true,subtree:true});
+let li=null;deck.addEventListener("scroll",()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(li!==null&&i!=li)window.mapReset();li=i});
+})();
 </script>
 <script>if("serviceWorker" in navigator){let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl)return;rl=true;location.reload()});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update()})}).catch(()=>{})}</script>
 </body>
