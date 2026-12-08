@@ -30,23 +30,33 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 </head>
 <body>
 <style>
-.top{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
-.hrow{display:flex;align-items:center;gap:8px}
-.ttl{flex:1;line-height:1.05}
-.ttl b{display:block;font-size:38px;font-weight:900;letter-spacing:-.5px}
-.ttl span{display:block;margin-top:4px;font-size:24px;font-weight:900;color:#ffd54a}
-.setb{flex:none;height:52px;padding:0 18px;border:2px solid #ffffffaa;border-radius:26px;background:transparent;color:#fff;font-size:19px;font-weight:800}
-.nums{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding:2px;scrollbar-width:none}
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#0f3d22,#0b2e19);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;box-shadow:0 2px 10px #0004}
+.hrow{display:flex;align-items:stretch;gap:10px}
+.hbadge{flex:none;width:74px;border-radius:16px;background:#ffd54a;color:#0f3d22;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 0 2px;box-shadow:inset 0 -3px 0 #0002}
+.hbadge small{font-size:12px;font-weight:900;letter-spacing:1.5px;opacity:.75}
+.hbadge b{font-size:40px;font-weight:900;line-height:1;letter-spacing:-1px}
+.hinfo{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.hcrs{font-size:14px;font-weight:700;color:#ffffffaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats{display:flex;border-radius:12px;background:#ffffff14;overflow:hidden}
+.stats div{flex:1;text-align:center;padding:4px 2px 5px;line-height:1.1}
+.stats div+div{border-left:1px solid #ffffff22}
+.stats small{display:block;font-size:12px;font-weight:700;color:#ffffffa0;margin-bottom:2px}
+.stats b{font-size:22px;font-weight:900;white-space:nowrap}
+.stats .hd b{color:#ffb38a}
+.setb{flex:none;width:52px;border:0;border-radius:16px;background:#ffffff1a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:800}
+.setb svg{width:24px;height:24px}
+.nums{display:flex;gap:6px;overflow-x:auto;margin:8px -12px 0;padding:2px 12px;scrollbar-width:none}
 .nums::-webkit-scrollbar{display:none}
-.nums button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-weight:800;font-size:19px}
-.nums button.on{background:#ffd54a;color:#0f3d22}
+.nums button{flex:none;width:46px;height:50px;border-radius:12px;border:0;background:#ffffff14;color:#ffffffd0;font-weight:900;font-size:19px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.nums button i{font-style:normal;font-size:11px;font-weight:700;opacity:.65}
+.nums button.on{background:#fff;color:#0f3d22}
 .foot{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--gd)}
 .foot button{flex:1;height:68px;border:0;border-radius:18px;font-size:24px;font-weight:900}
 .foot #prev{flex:0 0 38%;background:#ffffff26;color:#fff}.foot #next{background:#ffd54a;color:#0f3d22}
 .foot button:disabled{opacity:.3}
 </style>
 <header class="top">
- <div class="hrow"><div class="ttl"><b id="tH"></b><span id="tS"></span></div><button class="setb" id="setbtn">설정</button></div>
+ <div class="hrow"><div class="hbadge"><small>HOLE</small><b id="tH"></b></div><div class="hinfo"><div class="hcrs" id="tC"></div><div class="stats"><div><small>파</small><b id="tP"></b></div><div><small>거리</small><b id="tS"></b></div><div class="hd"><small>핸디캡</small><b id="tI"></b></div></div></div><button class="setb" id="setbtn" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>설정</button></div>
  <div class="nums" id="nums" aria-label="홀 번호"></div>
 </header>
 
@@ -287,9 +297,9 @@ function card(h,i){const tl=h[tee()],w=windFor(h.n),tips=TIPS[C][i],e=elTxt(h.el
  </div></div></div></article>`}
 let T="wh";try{T=localStorage.getItem("caddie-tee")||"wh"}catch(e){}
 function tee(){return T}
-function hdr(){const h=D[C][cur];$("tH").textContent=`${h.n}번 홀`;$("tS").textContent=`파${h.par} · ${h[tee()]}m · 핸디캡 ${T=="wl"?h.wsi:h.si}`;$("prev").disabled=cur==0;$("next").disabled=cur==17;$("next").textContent=cur==17?"마지막 홀":`${D[C][cur+1].n}번 홀 ▶`}
+function hdr(){const h=D[C][cur];$("tH").textContent=h.n;$("tC").textContent=`${NAME[C]} · ${T=="wh"?"화이트":T=="bl"?"블루":"여자"} 티`;$("tP").textContent=h.par;$("tS").textContent=`${h[tee()]}m`;$("tI").textContent=T=="wl"?h.wsi:h.si;$("prev").disabled=cur==0;$("next").disabled=cur==17;$("next").textContent=cur==17?"마지막 홀":`${D[C][cur+1].n}번 홀 ▶`}
 function render(soft){
- $("nums").innerHTML=D[C].map((h,i)=>`<button class="${i==cur?"on":""}" data-i="${i}" aria-label="${h.n}번 홀">${h.n}</button>`).join("");
+ $("nums").innerHTML=D[C].map((h,i)=>`<button class="${i==cur?"on":""}" data-i="${i}" aria-label="${h.n}번 홀 파${h.par}">${h.n}<i>파${h.par}</i></button>`).join("");
  $("deck").innerHTML=D[C].map(card).join("");
  document.querySelectorAll("#deck svg[data-i]").forEach(s=>{const i=+s.dataset.i,h=D[C][i];draw(s,h,windFor(h.n),h[tee()]);ro.observe(s)});
  $("about").innerHTML=`<p>홀 모양·벙커·물 위치는 지도 데이터, 오르막/내리막은 지형 고도로 계산한 추정치예요(±5m). 거리는 미터, ${T=="wh"?"화이트 티":T=="bl"?"블루 티":"여자 티(밀브룩 레드·잭스포인트 옐로)"} 기준. 바람 조정: 맞바람 10km/h당 약 한 클럽 더, 뒷바람은 그 절반.</p>`;
@@ -307,13 +317,13 @@ function drawSt(){const w0=man&&man.c===C?{...man}:fcAt(C,teeTime(C,1)),wl=fcAt(
  ${CANPH?`<div class="sg"><h5>지도</h5><div class="seg full"><button data-ph="1" class="${PHOTO?"on":""}">항공사진</button><button data-ph="0" class="${PHOTO?"":"on"}">그림 (햇빛 강할 때)</button></div></div>`:""}
  <div class="sg"><h5>날씨 · ${+FC[C].date.slice(5,7)}월 ${+FC[C].date.slice(8)}일</h5><p style="color:var(--ink);font-size:16px;margin:0 0 4px">${man&&man.c===C?`직접 입력: ${dirName(man.d)}풍 ${man.s}km/h`:`${wxTxt(w0.c)} ${Math.round(w0.t)}~${Math.round(wl.t)}° · 비 ${w0.p}% · ${dirName(w0.d)}풍 ${Math.round(w0.s)}→${Math.round(wl.s)}km/h${Math.max(w0.g,wl.g)>40?` · 돌풍 ${Math.round(Math.max(w0.g,wl.g))}`:""}`}</p><p class="note" style="margin:0 0 10px">${LIVE[C]?`실시간 자동 반영 (${LIVE[C].at} 기준)`:FC.updated+" 기준 · 인터넷 되면 자동 갱신"}</p>
  <button class="lnk" id="wxbtn">바람 직접 입력 <span>깃발 보고 맞추기 ›</span></button></div>
- <p class="note" style="text-align:center">버전 12월 8일 밤 7차</p><div class="sg"><h5>클럽</h5><button class="lnk" id="bagbtn">내 클럽 거리 <span>${MYB?"내가 넣은 거리":"기본 거리"} ›</span></button></div>`}
+ <p class="note" style="text-align:center">버전 12월 8일 밤 8차</p><div class="sg"><h5>클럽</h5><button class="lnk" id="bagbtn">내 클럽 거리 <span>${MYB?"내가 넣은 거리":"기본 거리"} ›</span></button></div>`}
 let pend={d:270,s:10};
 function drawEd(){const order=[7,0,1,6,-1,2,5,4,3];$("comp").innerHTML=order.map(k=>k<0?`<div class="mid">바람이<br>오는 쪽</div>`:`<button class="${pend.d==k*45?"on":""}" data-d="${k*45}">${DIRS[k]}</button>`).join("");
  $("spd").innerHTML=[0,5,10,15,20,30,40].map(v=>`<button class="${pend.s==v?"on":""}" data-s="${v}">${v}${v?"":" 무풍"}</button>`).join("")+`<div class="note" style="width:100%;text-align:center">km/h · 깃발이 살짝 흔들림 ≈10 · 쭉 펴짐 ≈20 · 펄럭이며 소리 ≈30+</div>`}
 document.addEventListener("click",e=>{
  if(e.target.id=="wxbtn"){openP("ed");{const w=windFor(cur+1);pend={d:Math.round(w.d/45)%8*45,s:Math.round(w.s/5)*5};drawEd()}}
- if(e.target.id=="setbtn"){drawSt();openP("st")}
+ if(e.target.closest("#setbtn")){drawSt();openP("st")}
  if(e.target.closest("[data-next]"))go(cur+1);
  const cb=e.target.closest("#stb [data-c]");if(cb&&cb.dataset.c!=C){C=cb.dataset.c;cur=0;render();drawSt()}
  const pb2=e.target.closest("[data-ph]");if(pb2){PHOTO=pb2.dataset.ph=="1";try{localStorage.setItem("caddie-photo",PHOTO?"1":"0")}catch(_){}render(true);drawSt()}
